@@ -1,0 +1,335 @@
+<!-- @dsCard group="Pages" page height=940 width=480 subtitle="자유게시판 · 모바일 390px · 목록 → 글 보기 (글은 임원이 올립니다)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var LOGO = '/_blob/da1e228f93d992570fa05eed228b3def';
+    var css = [
+      '.bm-root{display:flex;min-height:1180px;background:var(--surface-100);color:var(--ink);font-family:var(--font-sans)}',
+      '.bm-side{flex:none;width:var(--sidebar-width);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-6) var(--space-4);background:var(--surface-200)}',
+      '.bm-brand{display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-2);color:var(--ink);text-decoration:none}',
+      '.bm-logo{flex:none;width:40px;height:40px;border-radius:var(--radius-circle);object-fit:cover;background:#ffffff}',
+      '.bm-brandname{font-size:18px;line-height:24px;font-weight:700}',
+      '.bm-nav{display:flex;flex-direction:column;gap:var(--space-1);margin:0;padding:0;list-style:none}',
+      '.bm-navgroup{margin:var(--space-2) 0 0;padding:0 var(--space-3);font-size:14px;line-height:20px;font-weight:700;color:var(--ink-muted)}',
+      '.bm-navlink{display:flex;align-items:center;gap:var(--space-3);min-height:var(--tap-min);padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--ink-muted);font-size:17px;line-height:22px;text-decoration:none}',
+      '.bm-navlink:hover{color:var(--ink);background:var(--surface-300)}',
+      '.bm-navlink:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.bm-navlink[aria-current=page]{color:var(--ink);font-weight:700;background:var(--surface-400)}',
+      '.bm-navlink[aria-current=page] svg{color:var(--brand)}',
+      '.bm-me{margin-top:auto;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-2) 0;border-top:1px solid var(--line)}',
+      '.bm-avatar{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-circle);background:var(--surface-400);font-weight:700;font-size:17px}',
+      '.bm-main{flex:1;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-10);max-width:calc(var(--content-max) + 80px)}',
+      '.bm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}',
+      '.bm-h1{margin:0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-0.5px}',
+      '.bm-sub{margin:var(--space-1) 0 0;font-size:17px;line-height:26px;color:var(--ink-muted)}',
+      '.bm-meta{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.bm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}',
+      '.bm-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}',
+      '.bm-chips{display:flex;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.bm-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer;white-space:nowrap}',
+      '.bm-chip:hover{background:var(--surface-400)}',
+      '.bm-chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.bm-chip[aria-pressed=true]{background:var(--ink);color:var(--surface-100)}',
+      '.bm-chipcount{font-weight:400;opacity:.8}',
+      '.bm-search{flex:0 1 320px;display:flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border-radius:var(--radius-pill);background:var(--surface-300);box-shadow:var(--shadow-inset);color:var(--ink-muted)}',
+      '.bm-search:focus-within{outline:2px solid var(--brand);outline-offset:2px}',
+      '.bm-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:17px/24px var(--font-sans);outline:none}',
+      '.bm-search input::placeholder{color:var(--ink-muted)}',
+      '.bm-list{margin:0;padding:var(--space-1) 0;list-style:none;border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.bm-list li+li{border-top:1px solid var(--line)}',
+      '.bm-item{display:flex;align-items:center;gap:var(--space-4);width:100%;box-sizing:border-box;padding:var(--space-4) var(--space-6);border:0;background:transparent;color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer;border-radius:var(--radius-md)}',
+      '.bm-item:hover .bm-title{text-decoration:underline}',
+      '.bm-item:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}',
+      '.bm-itext{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-1)}',
+      '.bm-line{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2)}',
+      '.bm-title{font-size:18px;line-height:26px;font-weight:700}',
+      '.bm-thumb{flex:none;display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:var(--radius-md);background:var(--brand-tint);color:var(--ink)}',
+      '.bm-stats{display:flex;gap:var(--space-3);font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.bm-stats span{display:inline-flex;align-items:center;gap:4px}',
+      '.bm-pages{display:flex;align-items:center;justify-content:center;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.bm-page{min-width:var(--tap-min);min-height:var(--tap-min);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer}',
+      '.bm-page[aria-current=page]{background:var(--ink);color:var(--surface-100)}',
+      '.bm-page:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.bm-empty{padding:var(--space-10);border-radius:var(--radius-md);background:var(--surface-200);text-align:center;font-size:17px;line-height:26px;color:var(--ink-muted)}',
+      '.bm-post{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-10);border-radius:var(--radius-lg);background:var(--surface-200)}',
+      '.bm-ptitle{margin:0;font-size:28px;line-height:38px;font-weight:700}',
+      '.bm-author{display:flex;align-items:center;gap:var(--space-3)}',
+      '.bm-body{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-4) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}',
+      '.bm-body p{margin:0;font-size:18px;line-height:32px;max-width:680px;white-space:pre-line}',
+      '.bm-photo{display:flex;align-items:center;justify-content:center;width:100%;max-width:560px;aspect-ratio:4/3;border-radius:var(--radius-md);background:var(--brand-tint);color:var(--ink);font-weight:700}',
+      '.bm-acts{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}',
+      '.bm-like{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-6);border:0;border-radius:var(--radius-pill);background:var(--surface-400);color:var(--ink);font:700 17px/22px var(--font-sans);cursor:pointer}',
+      '.bm-like:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.bm-like[aria-pressed=true]{background:var(--brand-tint);box-shadow:inset 0 0 0 2px var(--brand)}',
+      '.bm-h2{margin:0;font-size:20px;line-height:28px;font-weight:700}',
+      '.bm-comments{display:flex;flex-direction:column;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.bm-comment{display:flex;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface-300)}',
+      '.bm-ctext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}',
+      '.bm-ctext b{font-size:16px;line-height:22px}',
+      '.bm-ctext p{margin:0;font-size:17px;line-height:26px}',
+      '.bm-form{display:flex;flex-direction:column;gap:var(--space-3)}',
+      '.bm-label{font-size:17px;line-height:24px;font-weight:700}',
+      '.bm-field{display:flex;flex-direction:column;gap:var(--space-2)}',
+      '.bm-input,.bm-ta,.bm-select{box-sizing:border-box;width:100%;border:0;border-radius:var(--radius-md);background:var(--surface-300);box-shadow:var(--shadow-inset);color:var(--ink);font:17px/26px var(--font-sans)}',
+      '.bm-input,.bm-select{min-height:var(--tap-min);padding:0 var(--space-4)}',
+      '.bm-ta{min-height:96px;padding:var(--space-3) var(--space-4);resize:vertical}',
+      '.bm-ta--big{min-height:280px}',
+      '.bm-input::placeholder,.bm-ta::placeholder{color:var(--ink-muted)}',
+      '.bm-input:focus-visible,.bm-ta:focus-visible,.bm-select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.bm-err{margin:0;font-size:15px;line-height:22px;font-weight:700;color:var(--danger)}',
+      '.bm-formfoot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}',
+      '.bm-btns{display:flex;gap:var(--space-2)}',
+      '.bm-write{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-10);border-radius:var(--radius-lg);background:var(--surface-200);max-width:800px}',
+      '.bm-guide{margin:0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface-300);font-size:15px;line-height:22px;color:var(--ink-muted)}'
+      ,'.bm-stage{display:flex;justify-content:center;padding:var(--space-10) 0;background:var(--surface-300);font-family:var(--font-sans)}',
+      '.bm-phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:32px;background:var(--surface-100);color:var(--ink);box-shadow:var(--shadow-dialog)}',
+      '.bm-phone{transform:translateZ(0)}',
+      '.bm-phone .pb-share__scrim{align-items:flex-end;padding:0}',
+      '.bm-phone .pb-share{max-width:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding-bottom:var(--space-8)}',
+      '.bm-scroll{position:absolute;inset:0;overflow-y:auto;padding-bottom:96px;box-sizing:border-box}',
+      '.bm-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:var(--space-3);min-height:64px;padding:var(--space-2) var(--space-4);background:var(--surface-100);border-bottom:1px solid var(--line)}',
+      '.bm-hname{flex:1;min-width:0;font-size:18px;line-height:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.bm-logo{width:32px;height:32px}',
+      '.bm-main{padding:var(--space-6) var(--space-4);gap:var(--space-4);max-width:none}',
+      '.bm-h1{font-size:24px;line-height:32px}',
+      '.bm-sub{font-size:16px;line-height:24px}',
+      '.bm-tools{flex-direction:column;align-items:stretch}',
+      '.bm-search{flex:1 1 auto}',
+      '.bm-item{padding:var(--space-4);gap:var(--space-3)}',
+      '.bm-thumb{width:56px;height:56px}',
+      '.bm-stats{gap:var(--space-2);flex-wrap:wrap}',
+      '.bm-post,.bm-write{padding:var(--space-6) var(--space-4)}',
+      '.bm-ptitle{font-size:22px;line-height:30px}',
+      '.bm-body p{font-size:17px;line-height:30px}',
+      '.bm-formfoot{flex-direction:column;align-items:stretch}',
+      '.bm-btns{flex-direction:column-reverse}',
+      '.bm-btns .pb-btn,.bm-form .pb-btn{width:100%;justify-content:center}',
+      '.bm-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:var(--space-1) var(--space-1) var(--space-4);list-style:none;background:var(--surface-200);border-top:1px solid var(--line)}',
+      '.bm-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border-radius:var(--radius-md);color:var(--ink-muted);font-size:14px;line-height:18px;font-weight:700;text-decoration:none}',
+      '.bm-dotwrap{position:relative;display:inline-flex}',
+      '.bm-badge{position:absolute;top:-6px;right:-10px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:var(--radius-pill);background:var(--success);color:var(--on-brand);font-size:14px;line-height:20px;font-weight:700;text-align:center}'
+    ].join('\n');
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var h = React.createElement;
+    var P = window.Presbytery;
+
+    function Icon(props) {
+      var s = props.size || 24;
+      return h('svg', { width: s, height: s, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, style: { flex: 'none' } },
+        props.d.map(function (d, i) { return h('path', { key: i, d: d }); }));
+    }
+    var I = {
+      home: ['M3 10.5 12 3l9 7.5', 'M5 9v12h14V9', 'M10 21v-6h4v6'],
+      notice: ['M4 10v4h3l6 4V6L7 10H4z', 'M17 9a4 4 0 0 1 0 6', 'M19.5 6.5a8 8 0 0 1 0 11'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+      album: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      vote: ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M8.5 12l2.5 2.5 4.5-5'],
+      files: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      members: ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M2 21v-1a6 6 0 0 1 12 0v1', 'M16 3.5a4 4 0 0 1 0 7', 'M22 21v-1a6 6 0 0 0-4-5.6'],
+      letter: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 'M3 7l9 6 9-6'],
+      info: ['M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z', 'M12 11v5', 'M12 7.5v.5'],
+      chat: ['M4 5h16v11H9l-5 4z'],
+      flag: ['M5 21V4', 'M5 4h11l-2 4 2 4H5'],
+      search: ['M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z', 'M20 20l-4-4'],
+      pen: ['M4 20h4L19 9l-4-4L4 16z'],
+      back: ['M15 6l-6 6 6 6'],
+      heart: ['M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'],
+      photo: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      eye: ['M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z', 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'],
+      menu: ['M4 6h16', 'M4 12h16', 'M4 18h16']
+    };
+
+    var nav = [
+      { label: '홈', icon: 'home' }, { label: '공지사항', icon: 'notice' }, { label: '일정', icon: 'calendar' }, { label: '앨범', icon: 'album' },
+      { label: '투표', icon: 'vote' }, { label: '자료실', icon: 'files' }, { label: '애경사', icon: 'letter' }, { label: '회원', icon: 'members' }
+    ];
+    var navMore = [
+      { label: '장로회 소개', icon: 'info' },
+      { label: '자유게시판', icon: 'chat', current: true },
+      { label: '산하 단체', icon: 'flag' }
+    ];
+
+    var ME = '김철수 장로';
+    var POSTS0 = [
+      { id: 'p1', c: '자유', t: '수련회 사진 보며 다시 감사합니다', a: '오진우 장로', ch: '열린교회', d: '2026.12.03(목)', v: 48, likes: 12, photo: true,
+        body: '평창 수련회 사진을 앨범에서 보니 그날의 은혜가 다시 떠오릅니다.\n함께 기도하고 찬양했던 시간이 큰 힘이 되었습니다. 준비해 주신 교육부 장로님들께 감사드립니다.',
+        cm: [{ n: '배성철 장로', m: '저도 사진 보며 웃었습니다. 내년에도 꼭 함께해요.' }, { n: '임대식 장로', m: '수고 많으셨습니다!' }] },
+      { id: 'p2', c: '나눔', t: '주석 전집 나눔합니다 (12권)', a: '윤재석 장로', ch: '한빛교회', d: '2026.12.01(화)', v: 62, likes: 5, status: '나눔 중',
+        body: '은퇴하며 서재를 정리하고 있습니다. 성경 주석 전집 12권을 필요하신 분께 드립니다.\n한빛교회로 오셔서 가져가시면 됩니다. 댓글로 알려 주세요.',
+        cm: [{ n: '남궁현 장로', m: '제가 받고 싶습니다. 주일 오후에 찾아뵈어도 될까요?' }] },
+      { id: 'p3', c: '자유', t: '새벽기도 함께하실 분 계신가요', a: '남궁현 장로', ch: '열린교회', d: '2026.11.29(주일)', v: 35, likes: 9,
+        body: '대림절 동안 분당 지역 장로님들과 함께 새벽기도를 드리고 싶습니다. 관심 있으신 분은 연락해 주세요.', cm: [] },
+      { id: 'p4', c: '나눔', t: '휠체어 한 대 필요하신 분', a: '문정호 장로', ch: '사랑교회', d: '2026.11.24(화)', v: 41, likes: 7, status: '나눔 끝',
+        body: '어머님이 쓰시던 접이식 휠체어입니다. 상태 좋습니다. (좋은 분께 전해 드렸습니다. 감사합니다.)',
+        cm: [{ n: '송기현 장로', m: '좋은 일 하셨습니다.' }] },
+      { id: 'p5', c: '자유', t: '김장 봉사 다녀왔습니다', a: '임대식 장로', ch: '은혜교회', d: '2026.11.20(금)', v: 57, likes: 15, photo: true,
+        body: '봉사부 장로님들과 성남 무료 급식소 김장 봉사를 했습니다. 배추 300포기를 담갔습니다. 허리는 아파도 마음은 따뜻합니다.', cm: [] },
+      { id: 'p6', c: '자유', t: '홈페이지 글씨가 커서 좋습니다', a: '조형준 장로', ch: '밴쿠버 한인교회', d: '2026.11.18(수)', v: 73, likes: 21,
+        body: '밴쿠버에서도 투표에 참여할 수 있어 감사합니다. 글씨가 커서 읽기 편합니다.', cm: [{ n: '남궁현 장로', m: '홍보부에서 감사드립니다!' }] }
+    ];
+
+    function catBadge(p) {
+      return [
+        h(P.Badge, { key: 'c', tone: p.c === '나눔' ? 'success' : 'neutral' }, p.c === '나눔' ? '나눔' : '자유'),
+        p.status ? h(P.Badge, { key: 's', tone: p.status === '나눔 중' ? 'success' : 'neutral' }, p.status) : null
+      ];
+    }
+
+    function ListView(props) {
+      var cat = props.cat, q = props.q.trim();
+      var list = props.posts.filter(function (p) { return (cat === '전체' || p.c === cat) && (!q || (p.t + ' ' + p.body + ' ' + p.a).indexOf(q) >= 0); });
+      return h('div', { className: 'bm-main-inner', style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' } },
+        h('div', { className: 'bm-head' },
+          h('div', null,
+            h('h1', { className: 'bm-h1' }, '자유게시판'),
+            h('p', { className: 'bm-sub' }, '장로님들의 이야기와 나눔 소식입니다. 글은 임원이 받아서 올립니다.'))),
+        h('div', { className: 'bm-tools' },
+          h('ul', { className: 'bm-chips', 'aria-label': '분류' },
+            [['전체', '전체'], ['자유', '자유게시판'], ['나눔', '나눔']].map(function (c) {
+              var n = props.posts.filter(function (p) { return c[0] === '전체' || p.c === c[0]; }).length;
+              return h('li', { key: c[0] },
+                h('button', { type: 'button', className: 'bm-chip', 'aria-pressed': cat === c[0], onClick: function () { props.setCat(c[0]); } },
+                  c[1], h('span', { className: 'bm-chipcount' }, n)));
+            })),
+          h('label', { className: 'bm-search' },
+            h(Icon, { d: I.search }),
+            h('span', { className: 'bm-sr' }, '글 검색'),
+            h('input', { type: 'search', placeholder: '제목, 내용, 글쓴이로 찾기', value: props.q, onChange: function (e) { props.setQ(e.target.value); } }))),
+        q ? h('p', { className: 'bm-meta', 'aria-live': 'polite' }, '‘' + q + '’ 검색 결과 ' + list.length + '건') : null,
+        list.length
+          ? h('ul', { className: 'bm-list' },
+              list.map(function (p) {
+                return h('li', { key: p.id },
+                  h('button', { type: 'button', className: 'bm-item', onClick: function () { props.open(p.id); } },
+                    h('span', { className: 'bm-itext' },
+                      h('span', { className: 'bm-line' }, catBadge(p)),
+                      h('span', { className: 'bm-title' }, p.t),
+                      h('span', { className: 'bm-meta' }, p.a + ' · ' + p.ch + ' · ' + p.d),
+                      h('span', { className: 'bm-stats' },
+                        h('span', null, h(Icon, { d: I.eye, size: 18 }), '읽음 ' + p.v))),
+                    p.photo ? h('span', { className: 'bm-thumb', 'aria-label': '사진 있음', role: 'img' }, h(Icon, { d: I.photo })) : null));
+              }))
+          : h('p', { className: 'bm-empty' }, '찾는 글이 없습니다. 다른 낱말로 찾아 보세요.'),
+        list.length ? h('ul', { className: 'bm-pages', 'aria-label': '쪽' },
+          [1, 2, 3].map(function (n) { return h('li', { key: n }, h('button', { type: 'button', className: 'bm-page', 'aria-current': n === 1 ? 'page' : undefined }, h('span', { className: 'bm-sr' }, n + '쪽 '), n)); })) : null);
+    }
+
+    function PostView(props) {
+      var p = props.post;
+      var s = React.useState(''), text = s[0], setText = s[1];
+      var likes = p.likes + (props.liked ? 1 : 0);
+      return h('article', { className: 'bm-post' },
+        h('div', { className: 'bm-line' }, catBadge(p)),
+        h('h1', { className: 'bm-ptitle' }, p.t),
+        h('div', { className: 'bm-author' },
+          h('span', { className: 'bm-avatar', 'aria-hidden': true }, p.a.charAt(0)),
+          h('div', null, h('div', { style: { fontWeight: 700, fontSize: 17 } }, p.a + ' · ' + p.ch), h('div', { className: 'bm-meta' }, p.d + ' · 읽음 ' + p.v))),
+        h('div', { className: 'bm-body' },
+          h('p', null, p.body),
+          p.photo ? h('div', { className: 'bm-photo', role: 'img', 'aria-label': '올린 사진 자리' }, '사진') : null),
+        h('div', { className: 'bm-acts' },
+          h(P.ShareButton, { title: p.t, url: 'https://seoulgd-elders.kr/board/' + p.id })),
+        h('p', { className: 'bm-meta' }, '올리고 싶은 이야기는 임원에게 보내 주십시오. 임원이 받아서 올립니다.'));
+    }
+
+    function WriteView(props) {
+      var s1 = React.useState('자유'), c = s1[0], setC = s1[1];
+      var s2 = React.useState(''), t = s2[0], setT = s2[1];
+      var s3 = React.useState(''), b = s3[0], setB = s3[1];
+      var s4 = React.useState(false), tried = s4[0], setTried = s4[1];
+      var bad = !t.trim() || !b.trim();
+      return h('form', { className: 'bm-write', noValidate: true, onSubmit: function (e) {
+          e.preventDefault(); setTried(true);
+          if (!bad) props.submit({ c: c, t: t.trim(), body: b.trim() });
+        } },
+        h('h1', { className: 'bm-ptitle' }, '글쓰기'),
+        h('div', { className: 'bm-field' },
+          h('label', { className: 'bm-label', htmlFor: 'bm-cat' }, '분류'),
+          h('select', { id: 'bm-cat', className: 'bm-select', value: c, onChange: function (e) { setC(e.target.value); } },
+            h('option', { value: '자유' }, '자유게시판'), h('option', { value: '나눔' }, '나눔'))),
+        h('div', { className: 'bm-field' },
+          h('label', { className: 'bm-label', htmlFor: 'bm-title' }, '제목'),
+          h('input', { id: 'bm-title', className: 'bm-input', value: t, placeholder: '한 줄로 적어 주세요', 'aria-invalid': tried && !t.trim(), 'aria-describedby': tried && !t.trim() ? 'bm-terr' : undefined, onChange: function (e) { setT(e.target.value); } }),
+          tried && !t.trim() ? h('p', { id: 'bm-terr', className: 'bm-err' }, '제목을 적어 주세요.') : null),
+        h('div', { className: 'bm-field' },
+          h('label', { className: 'bm-label', htmlFor: 'bm-body' }, '내용'),
+          h('textarea', { id: 'bm-body', className: 'bm-ta bm-ta--big', value: b, 'aria-invalid': tried && !b.trim(), 'aria-describedby': tried && !b.trim() ? 'bm-berr' : undefined, onChange: function (e) { setB(e.target.value); } }),
+          tried && !b.trim() ? h('p', { id: 'bm-berr', className: 'bm-err' }, '내용을 적어 주세요.') : null),
+        h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.photo }) }, '사진 붙이기 (5장까지)'),
+        h('p', { className: 'bm-guide' }, '회원끼리 보는 곳입니다. 다른 분의 전화번호, 주소, 사진은 본인 허락 없이 올리지 말아 주세요. 나눔 글은 다 나누면 ‘나눔 끝’으로 바꿔 주세요.'),
+        h('div', { className: 'bm-formfoot' },
+          h('span', { className: 'bm-meta' }, ME + ' 이름으로 올립니다.'),
+          h('div', { className: 'bm-btns' },
+            h(P.Button, { variant: 'secondary', onClick: props.cancel }, '그만 쓰기'),
+            h(P.Button, { type: 'submit', variant: 'primary' }, '올리기'))));
+    }
+
+    function useBoard() {
+      var s1 = React.useState(POSTS0), posts = s1[0], setPosts = s1[1];
+      var s2 = React.useState({ v: 'list' }), view = s2[0], setView = s2[1];
+      var s3 = React.useState('전체'), cat = s3[0], setCat = s3[1];
+      var s4 = React.useState(''), q = s4[0], setQ = s4[1];
+      var s5 = React.useState({}), liked = s5[0], setLiked = s5[1];
+      return {
+        posts: posts, view: view, setView: setView, cat: cat, setCat: setCat, q: q, setQ: setQ, liked: liked,
+        toggleLike: function (id) { setLiked(function (l) { var o = Object.assign({}, l); o[id] = !o[id]; return o; }); },
+        comment: function (id, m) { setPosts(function (ps) { return ps.map(function (p) { return p.id === id ? Object.assign({}, p, { cm: p.cm.concat([{ n: ME, m: m }]) }) : p; }); }); },
+        submit: function (f) {
+          var id = 'n' + Date.now();
+          setPosts(function (ps) { return [Object.assign({ id: id, a: ME, ch: '강동중앙교회', d: '2026.12.04(금)', v: 1, likes: 0, cm: [], status: f.c === '나눔' ? '나눔 중' : undefined }, f)].concat(ps); });
+          setView({ v: 'post', id: id });
+        }
+      };
+    }
+
+    function Content(props) {
+      var b = props.b, top = props.top;
+      if (b.view.v === 'write') return h(WriteView, { submit: function (f) { b.submit(f); top(); }, cancel: function () { b.setView({ v: 'list' }); top(); } });
+      if (b.view.v === 'post') {
+        var post = b.posts.filter(function (p) { return p.id === b.view.id; })[0];
+        if (post) return h(PostView, { key: post.id, post: post, liked: !!b.liked[post.id], toggleLike: function () { b.toggleLike(post.id); }, comment: function (m) { b.comment(post.id, m); } });
+      }
+      return h(ListView, { posts: b.posts, cat: b.cat, setCat: b.setCat, q: b.q, setQ: b.setQ, open: function (id) { b.setView({ v: 'post', id: id }); top(); }, write: function () { b.setView({ v: 'write' }); top(); } });
+    }
+
+    var tabs = [
+      { label: '홈', icon: 'home' }, { label: '공지', icon: 'notice' }, { label: '일정', icon: 'calendar' },
+      { label: '앨범', icon: 'album' }, { label: '투표', icon: 'vote', count: 2 }, { label: '자료', icon: 'files' }
+    ];
+
+    function Phone() {
+      var b = useBoard();
+      var ref = React.useRef(null);
+      function top() { if (ref.current) ref.current.scrollTop = 0; }
+      var sub = b.view.v === 'write' ? '글쓰기' : '글 보기';
+      return h('div', { className: 'bm-phone' },
+        h('div', { className: 'bm-scroll', ref: ref },
+          b.view.v !== 'list'
+            ? h('header', { className: 'bm-top' },
+                h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.back }), onClick: function () { b.setView({ v: 'list' }); top(); } }, '목록'),
+                h('span', { className: 'bm-hname', style: { textAlign: 'center' } }, sub),
+                h('span', { style: { width: 88 } }))
+            : h('header', { className: 'bm-top' },
+                h('img', { className: 'bm-logo', src: LOGO, alt: '' }),
+                h('span', { className: 'bm-hname' }, '서울강동노회 장로회'),
+                h(P.Button, { variant: 'outline', icon: h(Icon, { d: I.menu }) }, '메뉴')),
+          h('main', { className: 'bm-main' }, h(Content, { b: b, top: top }))),
+        h('nav', { 'aria-label': '주 메뉴' },
+          h('ul', { className: 'bm-tabbar' },
+            tabs.map(function (t) {
+              return h('li', { key: t.label },
+                h('a', { className: 'bm-tab', href: '#' },
+                  h('span', { className: 'bm-dotwrap' },
+                    h(Icon, { d: I[t.icon] }),
+                    t.count ? h('span', { className: 'bm-badge', 'aria-label': '진행 중인 투표 ' + t.count + '건' }, t.count) : null),
+                  t.label));
+            }))));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { className: 'bm-stage' }, h(Phone)));
+  })();
+</script>

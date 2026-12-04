@@ -1,0 +1,254 @@
+<!-- @dsCard group="Pages" page height=1180 width=1280 subtitle="애경사 · 데스크톱 · 애사 / 경사 / 기도 요청 (소식을 골라 글을 남겨 보세요)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var LOGO = '/_blob/da1e228f93d992570fa05eed228b3def';
+    var css = [
+      '.ks{display:flex;min-height:1180px;background:var(--surface-100);color:var(--ink);font-family:var(--font-sans)}',
+      '.ks-side{flex:none;width:var(--sidebar-width);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-6) var(--space-4);background:var(--surface-200)}',
+      '.ks-brand{display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-2);color:var(--ink);text-decoration:none}',
+      '.ks-logo{flex:none;width:40px;height:40px;border-radius:var(--radius-circle);object-fit:cover;background:#ffffff}',
+      '.ks-brandname{font-size:18px;line-height:24px;font-weight:700}',
+      '.ks-nav{display:flex;flex-direction:column;gap:var(--space-1);margin:0;padding:0;list-style:none}',
+      '.ks-navgroup{margin:var(--space-2) 0 0;padding:0 var(--space-3);font-size:14px;line-height:20px;font-weight:700;color:var(--ink-muted)}',
+      '.ks-navlink{display:flex;align-items:center;gap:var(--space-3);min-height:var(--tap-min);padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--ink-muted);font-size:17px;line-height:22px;text-decoration:none}',
+      '.ks-navlink:hover{color:var(--ink);background:var(--surface-300)}',
+      '.ks-navlink:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ks-navlink[aria-current=page]{color:var(--ink);font-weight:700;background:var(--surface-400)}',
+      '.ks-navlink[aria-current=page] svg{color:var(--brand)}',
+      '.ks-navlink .pb-badge{margin-left:auto}',
+      '.ks-me{margin-top:auto;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-2) 0;border-top:1px solid var(--line)}',
+      '.ks-avatar{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-circle);background:var(--surface-400);font-weight:700}',
+      '.ks-main{flex:1;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-10)}',
+      '.ks-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4)}',
+      '.ks-h1{margin:0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-0.5px}',
+      '.ks-sub{margin:var(--space-1) 0 0;font-size:17px;line-height:26px;color:var(--ink-muted)}',
+      '.ks-meta{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.ks-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}',
+      '.ks-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.ks-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer}',
+      '.ks-chip:hover{background:var(--surface-400)}',
+      '.ks-chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ks-chip[aria-pressed=true]{background:var(--ink);color:var(--surface-100)}',
+      '.ks-chipcount{font-weight:400;opacity:.8}',
+      '.ks-cols{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:var(--space-6);align-items:start}',
+      '.ks-listwrap{display:flex;flex-direction:column;gap:var(--space-6)}',
+      '.ks-group{display:flex;flex-direction:column;gap:var(--space-2)}',
+      '.ks-h2{margin:0;font-size:18px;line-height:24px;font-weight:700;color:var(--ink-muted)}',
+      '.ks-list{margin:0;padding:var(--space-1) 0;list-style:none;border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.ks-list li+li{border-top:1px solid var(--line)}',
+      '.ks-item{display:flex;flex-direction:column;gap:var(--space-1);width:100%;box-sizing:border-box;padding:var(--space-4) var(--space-6);border:0;background:transparent;color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer;border-radius:var(--radius-md)}',
+      '.ks-item:hover .ks-title{text-decoration:underline}',
+      '.ks-item:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}',
+      '.ks-item[aria-current=true]{box-shadow:inset 4px 0 0 var(--brand);background:var(--surface-300)}',
+      '.ks-line{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2)}',
+      '.ks-title{font-size:18px;line-height:26px;font-weight:700}',
+      '.ks-count{font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.ks-detail{position:sticky;top:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6);border-radius:var(--radius-lg);background:var(--surface-200)}',
+      '.ks-dtitle{margin:0;font-size:24px;line-height:32px;font-weight:700}',
+      '.ks-lead{margin:0;font-size:17px;line-height:28px}',
+      '.ks-facts{margin:0}',
+      '.ks-fact{display:grid;grid-template-columns:72px 1fr;gap:var(--space-2);padding:var(--space-2) 0}',
+      '.ks-fact+.ks-fact{border-top:1px solid var(--line)}',
+      '.ks-fact dt{font-size:15px;line-height:26px;font-weight:700;color:var(--ink-muted)}',
+      '.ks-fact dd{margin:0;font-size:17px;line-height:26px}',
+      '.ks-link{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}',
+      '.ks-link:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--radius-xs)}',
+      '.ks-pray{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-6);border:0;border-radius:var(--radius-pill);background:var(--surface-400);color:var(--ink);font:700 17px/22px var(--font-sans);cursor:pointer}',
+      '.ks-pray:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ks-pray[aria-pressed=true]{background:var(--brand-tint);box-shadow:inset 0 0 0 2px var(--brand)}',
+      '.ks-form{display:flex;flex-direction:column;gap:var(--space-2)}',
+      '.ks-label{font-size:17px;line-height:24px;font-weight:700}',
+      '.ks-ta{box-sizing:border-box;width:100%;min-height:96px;padding:var(--space-3) var(--space-4);border:0;border-radius:var(--radius-md);background:var(--surface-300);box-shadow:var(--shadow-inset);color:var(--ink);font:17px/26px var(--font-sans);resize:vertical}',
+      '.ks-ta::placeholder{color:var(--ink-muted)}',
+      '.ks-ta:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ks-formfoot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}',
+      '.ks-msgs{display:flex;flex-direction:column;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.ks-msg{display:flex;flex-direction:column;gap:2px;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface-300)}',
+      '.ks-msg b{font-size:16px;line-height:22px}',
+      '.ks-msg p{margin:0;font-size:17px;line-height:26px}'
+    ].join('\n');
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var h = React.createElement;
+    var P = window.Presbytery;
+
+    function Icon(props) {
+      var s = props.size || 24;
+      return h('svg', { width: s, height: s, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, style: { flex: 'none' } },
+        props.d.map(function (d, i) { return h('path', { key: i, d: d }); }));
+    }
+    var I = {
+      home: ['M3 10.5 12 3l9 7.5', 'M5 9v12h14V9', 'M10 21v-6h4v6'],
+      notice: ['M4 10v4h3l6 4V6L7 10H4z', 'M17 9a4 4 0 0 1 0 6', 'M19.5 6.5a8 8 0 0 1 0 11'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+      album: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      vote: ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M8.5 12l2.5 2.5 4.5-5'],
+      files: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      members: ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M2 21v-1a6 6 0 0 1 12 0v1', 'M16 3.5a4 4 0 0 1 0 7', 'M22 21v-1a6 6 0 0 0-4-5.6'],
+      letter: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 'M3 7l9 6 9-6'],
+      info: ['M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z', 'M12 11v5', 'M12 7.5v.5'],
+      chat: ['M4 5h16v11H9l-5 4z'],
+      flag: ['M5 21V4', 'M5 4h11l-2 4 2 4H5'],
+      plus: ['M12 5v14', 'M5 12h14'],
+      hands: ['M12 21V11', 'M12 11 8 4', 'M12 11l4-7', 'M8 4 5 13l3 4', 'M16 4l3 9-3 4']
+    };
+
+    var nav = [
+      { label: '홈', icon: 'home' },
+      { label: '공지사항', icon: 'notice' },
+      { label: '일정', icon: 'calendar' },
+      { label: '앨범', icon: 'album' },
+      { label: '투표', icon: 'vote', badge: '진행 2' },
+      { label: '자료실', icon: 'files' },
+      { label: '애경사', icon: 'letter', current: true },
+      { label: '회원', icon: 'members' }
+    ];
+    var navMore = [
+      { label: '장로회 소개', icon: 'info' },
+      { label: '자유게시판', icon: 'chat' },
+      { label: '산하 단체', icon: 'flag' }
+    ];
+
+    var CATS = ['전체', '애사', '경사', '기도 요청'];
+    var TONE = { '애사': 'neutral', '경사': 'brand', '기도 요청': 'neutral' };
+    var ACT = {
+      '애사': { label: '조문 글', ph: '유가족께 드릴 위로의 말씀을 적어 주세요.' },
+      '경사': { label: '축하 글', ph: '축하의 말씀을 적어 주세요.' },
+      '기도 요청': { label: '기도 글', ph: '함께 기도하는 마음을 적어 주세요.' }
+    };
+    var NEWS = [
+      { id: 'e1', c: '애사', done: false, t: '은혜교회 박영호 장로 모친 소천', posted: '2026.12.03(목)',
+        lead: '은혜교회 박영호 장로님의 모친 고(故) 김순자 권사님께서 12월 3일(목) 향년 92세로 소천하셨습니다. 유가족에게 주님의 위로가 함께하시기를 기도합니다.',
+        facts: [['빈소', '서울아산병원 장례식장 3호실', true], ['입관', '12.04(금) 오후 2시'], ['발인', '12.05(토) 오전 7시'], ['장지', '경기 용인 천국동산'], ['상주', '박영호 장로(아들)']],
+        msgs: [{ n: '이민재 장로', m: '권사님의 믿음의 삶을 기억합니다. 주님의 위로를 빕니다.' }, { n: '정성훈 장로', m: '빈소에 찾아뵙겠습니다. 힘내십시오.' }] },
+      { id: 'e2', c: '기도 요청', done: false, t: '새빛교회 최동수 장로 수술', posted: '2026.12.02(수)', pray: 37,
+        lead: '최동수 장로님께서 12월 8일(화) 무릎 관절 수술을 받으십니다. 수술이 잘 되고 빨리 회복되시도록 함께 기도해 주십시오.',
+        facts: [['수술', '12.08(화) 오전 9시'], ['병원', '서울성모병원', true], ['병문안', '가족 뜻에 따라 12.15(화) 이후']],
+        msgs: [{ n: '한상우 장로', m: '수술 잘 마치시도록 기도합니다.' }] },
+      { id: 'e3', c: '경사', done: false, t: '소망교회 이민재 장로 장남 결혼', posted: '2026.11.28(토)',
+        lead: '이민재 장로님의 장남 이준호 군과 정하은 양이 결혼합니다. 두 사람의 앞날에 하나님의 은혜가 넘치기를 축복합니다.',
+        facts: [['일시', '12.12(토) 오후 1시'], ['장소', '소망교회 본당', true], ['혼주', '이민재 장로 · 송미경 권사']],
+        msgs: [{ n: '박영호 장로', m: '진심으로 축하드립니다.' }, { n: '김철수 장로', m: '믿음의 가정 이루기를 기도합니다.' }, { n: '오진우 장로', m: '축하합니다!' }] },
+      { id: 'e4', c: '경사', done: false, t: '한빛교회 윤재석 장로 은퇴 감사 예배', posted: '2026.11.25(수)',
+        lead: '33년 동안 한빛교회를 섬기신 윤재석 장로님의 은퇴 감사 예배를 드립니다.',
+        facts: [['일시', '12.20(주일) 오후 3시'], ['장소', '한빛교회 본당', true]],
+        msgs: [] },
+      { id: 'e5', c: '애사', done: true, t: '사랑교회 한기철 장로 소천', posted: '2026.11.21(토)',
+        lead: '사랑교회 한기철 장로님께서 11월 21일(토) 소천하셨습니다. 11월 23일(월) 장례를 마쳤습니다. 함께해 주신 회원께 유가족이 감사의 인사를 전합니다.',
+        facts: [['발인', '11.23(월) 오전 6시 (마침)'], ['장지', '경기 파주 하늘묘원']],
+        msgs: [{ n: '최동수 장로', m: '장로님의 헌신을 기억하겠습니다.' }] },
+      { id: 'e6', c: '기도 요청', done: true, t: '열린교회 오진우 장로 부인 회복', posted: '2026.11.10(화)', pray: 52,
+        lead: '기도해 주신 덕분에 오진우 장로님의 부인 강은정 권사님께서 퇴원하셨습니다. 감사합니다.',
+        facts: [['소식', '11.30(월) 퇴원']],
+        msgs: [] }
+    ];
+
+    function Sidebar() {
+      return h('nav', { className: 'ks-side', 'aria-label': '주 메뉴' },
+        h('a', { className: 'ks-brand', href: '#' },
+          h('img', { className: 'ks-logo', src: LOGO, alt: '' }),
+          h('span', { className: 'ks-brandname' }, '서울강동노회', h('br'), '장로회')),
+        h('ul', { className: 'ks-nav' },
+          nav.map(function (n) {
+            return h('li', { key: n.label },
+              h('a', { className: 'ks-navlink', href: '#', 'aria-current': n.current ? 'page' : undefined },
+                h(Icon, { d: I[n.icon] }), n.label, n.badge ? h(P.Badge, { tone: 'success' }, n.badge) : null));
+          })),
+        h('div', null,
+          h('p', { className: 'ks-navgroup' }, '더 보기'),
+          h('ul', { className: 'ks-nav' },
+            navMore.map(function (n) {
+              return h('li', { key: n.label },
+                h('a', { className: 'ks-navlink', href: '#' }, h(Icon, { d: I[n.icon] }), n.label, n.badge ? h(P.Badge, { tone: 'success' }, n.badge) : null));
+            }))),
+        h('div', { className: 'ks-me' },
+          h('div', { style: { flex: 1, minWidth: 0 } },
+            h('div', { style: { fontWeight: 700 } }, '누구나 볼 수 있습니다'),
+            h('div', { className: 'ks-meta' }, '글은 임원이 올리고, 사진은 누구나 올립니다.'))));
+    }
+
+    function short(e) {
+      var f = e.facts[0];
+      var place = e.facts.filter(function (x) { return x[2]; })[0];
+      return f[0] + ' ' + f[1] + (place && place !== f ? ' · ' + place[1] : '');
+    }
+
+    function Detail(props) {
+      var e = props.e;
+      var s = React.useState(''), text = s[0], setText = s[1];
+      var act = ACT[e.c];
+      var msgs = e.msgs.concat(props.added);
+      var prayN = (e.pray || 0) + (props.prayed ? 1 : 0);
+      return h('section', { className: 'ks-detail', 'aria-label': '소식 자세히' },
+        h('div', { className: 'ks-line' },
+          h(P.Badge, { tone: TONE[e.c] }, e.c),
+          e.done ? h(P.Badge, { tone: 'neutral' }, '마침') : null,
+          h('span', { className: 'ks-meta' }, '올린 날 ' + e.posted)),
+        h('h2', { className: 'ks-dtitle' }, e.t),
+        h('p', { className: 'ks-lead' }, e.lead),
+        h('dl', { className: 'ks-facts' },
+          e.facts.map(function (f) {
+            return h('div', { key: f[0], className: 'ks-fact' }, h('dt', null, f[0]),
+              h('dd', null, f[1], f[2] ? [' · ', h('a', { key: 'map', className: 'ks-link', href: '#' }, '지도 보기')] : null));
+          })),
+        h('div', null, h(P.ShareButton, { title: e.t, url: 'https://seoulgd-elders.kr/news/' + e.id, note: '가족이 동의한 소식입니다. 전할 때도 가족의 뜻을 살펴 주십시오.' })),
+        h('p', { className: 'ks-meta' }, e.c === '애사' ? '조문과 위로는 유가족께 직접 전해 주십시오.' : e.c === '기도 요청' ? '이 소식을 위해 함께 기도해 주십시오.' : '축하 인사는 직접 전해 주십시오.'));
+    }
+
+    function App() {
+      var s1 = React.useState('전체'), cat = s1[0], setCat = s1[1];
+      var s2 = React.useState('e1'), sel = s2[0], setSel = s2[1];
+      var s3 = React.useState({}), added = s3[0], setAdded = s3[1];
+      var s4 = React.useState({}), prayed = s4[0], setPrayed = s4[1];
+      var list = NEWS.filter(function (e) { return cat === '전체' || e.c === cat; });
+      var now = list.filter(function (e) { return !e.done; });
+      var past = list.filter(function (e) { return e.done; });
+      var cur = NEWS.filter(function (e) { return e.id === sel; })[0];
+
+      function group(title, items) {
+        if (!items.length) return null;
+        return h('section', { className: 'ks-group', 'aria-label': title },
+          h('h2', { className: 'ks-h2' }, title),
+          h('ul', { className: 'ks-list' },
+            items.map(function (e) {
+              var n = e.msgs.length + (added[e.id] || []).length;
+              return h('li', { key: e.id },
+                h('button', { type: 'button', className: 'ks-item', 'aria-current': sel === e.id ? 'true' : undefined, onClick: function () { setSel(e.id); } },
+                  h('span', { className: 'ks-line' }, h(P.Badge, { tone: TONE[e.c] }, e.c), e.done ? h(P.Badge, { tone: 'neutral' }, '마침') : null),
+                  h('span', { className: 'ks-title' }, e.t),
+                  h('span', { className: 'ks-meta' }, short(e))));
+            })));
+      }
+
+      return h('div', { className: 'ks' },
+        h(Sidebar),
+        h('main', { className: 'ks-main' },
+          h('div', { className: 'ks-head' },
+            h('div', null,
+              h('h1', { className: 'ks-h1' }, '애경사'),
+              h('p', { className: 'ks-sub' }, '회원 가정의 기쁜 일과 슬픈 일, 기도 제목을 함께 나눕니다. 가족이 동의한 소식만 올립니다.'))),
+          h('ul', { className: 'ks-chips', 'aria-label': '분류' },
+            CATS.map(function (c) {
+              var n = NEWS.filter(function (e) { return c === '전체' || e.c === c; }).length;
+              return h('li', { key: c },
+                h('button', { type: 'button', className: 'ks-chip', 'aria-pressed': cat === c, onClick: function () {
+                  setCat(c);
+                  var first = NEWS.filter(function (e) { return c === '전체' || e.c === c; })[0];
+                  if (first) setSel(first.id);
+                } }, c, h('span', { className: 'ks-chipcount' }, n)));
+            })),
+          h('div', { className: 'ks-cols' },
+            h('div', { className: 'ks-listwrap' }, group('지금 소식', now), group('지난 소식', past)),
+            h(Detail, {
+              key: cur.id, e: cur, added: added[cur.id] || [], prayed: !!prayed[cur.id],
+              togglePray: function () { setPrayed(function (p) { var o = Object.assign({}, p); o[cur.id] = !o[cur.id]; return o; }); },
+              add: function (m) { setAdded(function (a) { var o = Object.assign({}, a); o[cur.id] = (o[cur.id] || []).concat([{ n: '김철수 장로', m: m }]); return o; }); }
+            }))));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+  })();
+</script>

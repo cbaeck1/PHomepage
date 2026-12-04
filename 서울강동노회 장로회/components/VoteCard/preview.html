@@ -1,0 +1,33 @@
+<!-- @dsCard group="Patterns" height=560 width=1040 subtitle="진행 중(눌러 보세요) · 마감" -->
+<div id="root" style="padding:24px;background:var(--surface-100);"></div>
+<script>
+  (function () {
+    var h = React.createElement;
+    var VoteCard = window.Presbytery.VoteCard;
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start' } },
+        h(VoteCard, {
+          status: 'open',
+          title: '2027년 봄 노회 수련회 장소',
+          deadline: '2026.12.10(목) 오후 6시',
+          options: [
+            { id: 'a', label: '강원 평창 수련원', votes: 41 },
+            { id: 'b', label: '충남 아산 연수원', votes: 58 },
+            { id: 'c', label: '경기 가평 기도원', votes: 23 }
+          ]
+        }),
+        h(VoteCard, {
+          status: 'closed',
+          title: '노회 홈페이지 개편안 승인',
+          deadline: '2026.11.20(금) 오후 6시',
+          myChoice: 'yes',
+          options: [
+            { id: 'yes', label: '찬성', votes: 7, voters: ['권명수', '김정호', '박영수', '오덕수', '이성민', '정상철', '최재훈'] },
+            { id: 'no', label: '반대', votes: 2, voters: ['강동욱', '윤병철'] },
+            { id: 'abs', label: '기권', votes: 1, voters: ['한광수'] }
+          ]
+        })
+      )
+    );
+  })();
+</script>

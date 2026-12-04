@@ -1,0 +1,63 @@
+<!-- @dsCard group="Pages" page height=1440 width=1280 subtitle="권한별 화면 · 회원 화면과 임원 화면에 보이는 것 (디자인 정의)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var h = React.createElement;
+    var P = window.Presbytery;
+    var ROWS = [["홈", "중요 공지·다가오는 일정·진행 중인 투표·최근 투표 결과·애경사·최근 자료·앨범 보기, 바로 가기(사진 올리기 포함)", "중요 공지 고르기"], ["공지사항", "목록·검색·글 보기, 첨부 내려받기, 공유하기", "새 공지 쓰기, 중요 고정, 고치기, 지우기"], ["일정", "목록·달력·참가 안내, 지도 보기, 내 달력에 추가, 공유하기", "새 일정 쓰기, 신청 인원 고치기, 고치기, 지우기"], ["앨범", "사진·동영상 보기, 내려받기, 공유하기, 새 앨범 올리기(올린 뒤 고치기·지우기 없음)", "동영상 올리기, 앨범·사진 고치기, 지우기"], ["투표", "이름을 적고 투표, 투표 뒤·마감 뒤 결과 보기, 선택지를 눌러 투표자 이름 보기", "새 투표 만들기, 마감하기, 고치기, 지우기"], ["자료실", "찾기, 자료 보기, 내려받기", "자료 올리기, 고치기, 지우기"], ["애경사", "소식 보기, 공유하기(글 아래 안내 한 줄)", "소식 올리기, 마침 표시, 고치기, 지우기"], ["회원", "이름·소속 교회·시찰·장립 연도 보기(연락처는 \"총무를 통해\")", "회원 전화번호·주소·이메일 보기, 교회 주소·전화·팩스·이메일 보기, 회원 더하기, 고치기, 지우기"], ["장로회 소개", "인사말·연혁·임원·오시는 길 보기", "소개 글·임원 명단·연혁 고치기"], ["자유게시판", "목록·글 보기, 공유하기(글쓰기·댓글·공감 없음)", "글 올리기(받은 글), 고치기, 지우기"], ["산하 단체", "소개·다음 모임·알림판 보기, 첨부 받기, 공유하기, 참가 문의 안내", "알림판 글 올리기, 다음 모임 고치기, 고치기, 지우기"]];
+    var css = [
+      '.pm{min-height:1440px;box-sizing:border-box;padding:48px 56px;background:var(--surface-100);color:var(--ink);font-family:var(--font-sans)}',
+      '.pm-h1{margin:0;font-size:32px;line-height:40px;font-weight:700}',
+      '.pm-sub{margin:8px 0 0;font-size:17px;line-height:26px;color:var(--ink-muted);max-width:820px;word-break:keep-all}',
+      '.pm-roles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}',
+      '.pm-role{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.pm-role h2{margin:0;font-size:22px;line-height:30px;font-weight:700;display:flex;align-items:center;gap:10px}',
+      '.pm-dot{width:10px;height:10px;border-radius:50%;flex:none}',
+      '.pm-role ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:24px;word-break:keep-all}',
+      '.pm-btns{display:flex;flex-wrap:wrap;gap:8px}',
+      '.pm-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--radius-md);overflow:hidden;background:var(--surface-200)}',
+      '.pm-table th,.pm-table td{text-align:left;vertical-align:top;padding:14px 20px;font-size:16px;line-height:24px;word-break:keep-all;border-bottom:1px solid var(--line)}',
+      '.pm-table thead th{background:var(--surface-300);font-size:15px;color:var(--ink)}',
+      '.pm-table tbody th{width:140px;font-weight:700}',
+      '.pm-table tr:last-child th,.pm-table tr:last-child td{border-bottom:0}',
+      '.pm-add{display:flex;flex-wrap:wrap;gap:6px}',
+      '.pm-tag{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:var(--radius-pill);background:var(--warning-tint);font-size:15px;line-height:22px;font-weight:700}',
+      '.pm-note{margin:16px 0 0;font-size:15px;line-height:22px;color:var(--ink-muted)}'
+    ].join('\n');
+    function Tags(t) {
+      return h('div', { className: 'pm-add' }, t.split(', ').map(function (x) { return h('span', { key: x, className: 'pm-tag' }, x); }));
+    }
+    function App() {
+      return h('div', { className: 'pm' },
+        h('style', null, css),
+        h('h1', { className: 'pm-h1' }, '권한별 화면'),
+        h('p', { className: 'pm-sub' }, '회원 화면은 누구나 보는 기본 화면이고, 임원 화면은 여기에 임원 버튼이 더해진 화면입니다. 누가 임원인지와 들어오는 방법은 프로그램에서 정합니다.'),
+        h('div', { className: 'pm-roles' },
+          h('section', { className: 'pm-role', 'aria-label': '회원 화면' },
+            h('h2', null, h('span', { className: 'pm-dot', style: { background: 'var(--logo-blue, var(--brand))' }, 'aria-hidden': true }), '회원 화면 · 누구나'),
+            h('ul', null,
+              h('li', null, '읽기, 공유하기, 내려받기'),
+              h('li', null, '앨범에 새 앨범 올리기 (올린 뒤 고치기·지우기 없음)'),
+              h('li', null, '글쓰기·댓글·공감·참가 신청 단추는 보이지 않고, 문의처를 글로 안내. 투표만은 이름을 적고 직접 합니다')),
+            h('div', { className: 'pm-btns' },
+              h(P.Button, { variant: 'secondary' }, '내려받기'),
+              h(P.ShareButton, { title: '예시', url: 'https://seoulgd-elders.kr' }),
+              h(P.Button, null, '사진 올리기'))),
+          h('section', { className: 'pm-role', 'aria-label': '임원 화면' },
+            h('h2', null, h('span', { className: 'pm-dot', style: { background: 'var(--logo-gold, var(--warning))' }, 'aria-hidden': true }), '임원 화면 · 회원 화면 + 임원 버튼'),
+            h(P.AdminBar, { name: '한상우 장로', role: '서기' }),
+            h('div', { className: 'pm-btns' },
+              h(P.Button, { variant: 'outline' }, '새 공지 쓰기'),
+              h(P.Button, { variant: 'outline' }, '고치기'),
+              h(P.Button, { variant: 'danger' }, '지우기')))),
+        h('table', { className: 'pm-table' },
+          h('caption', { className: 'pb-vote__legend' }, '화면별 권한'),
+          h('thead', null, h('tr', null, h('th', { scope: 'col' }, '화면'), h('th', { scope: 'col' }, '회원 화면에 보이는 것'), h('th', { scope: 'col' }, '임원 화면에 더해지는 것'))),
+          h('tbody', null, ROWS.map(function (r) {
+            return h('tr', { key: r[0] }, h('th', { scope: 'row' }, r[0]), h('td', null, r[1]), h('td', null, Tags(r[2])));
+          }))),
+        h('p', { className: 'pm-note' }, '임원 버튼 자리: 머리 오른쪽 `새 … 쓰기`(테두리, 모바일은 띠 아래 줄 전체), 글 보기 아래 `임원 메뉴`의 고치기(테두리)·지우기(위험). 지우기는 한 번 더 묻습니다. 화면마다 `임원 화면` 카드가 있습니다.'.replace(/`/g, '')));
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+  })();
+</script>

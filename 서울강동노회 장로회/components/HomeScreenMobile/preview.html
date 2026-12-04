@@ -1,0 +1,290 @@
+<!-- @dsCard group="Pages" page height=940 width=480 subtitle="홈 화면 · 모바일 390px · 하단 메뉴 (화면 안에서 스크롤)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var LOGO = '/_blob/da1e228f93d992570fa05eed228b3def';
+    var css = [
+      '.hm-stage{display:flex;justify-content:center;padding:var(--space-10) 0;background:var(--surface-300);font-family:var(--font-sans)}',
+      '.hm-phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:32px;background:var(--surface-100);color:var(--ink);box-shadow:var(--shadow-dialog)}',
+      '.hm-scroll{position:absolute;inset:0;overflow-y:auto;padding-bottom:96px;box-sizing:border-box}',
+      '.hm-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:var(--space-3);min-height:64px;padding:var(--space-2) var(--space-4);background:var(--surface-100);border-bottom:1px solid var(--line)}',
+      '.hm-logo{flex:none;width:32px;height:32px;border-radius:var(--radius-circle);object-fit:cover;background:#ffffff}',
+      '.hm-name{flex:1;min-width:0;font-size:18px;line-height:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);text-decoration:none}',
+      '.hm-body{display:flex;flex-direction:column;gap:var(--space-10);padding:var(--space-6) var(--space-4)}',
+      '.hm-date{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.hm-h1{margin:var(--space-1) 0 0;font-size:24px;line-height:32px;font-weight:700}',
+      '.hm-hero{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-4);border-radius:var(--radius-lg);background:var(--surface-200)}',
+      '.hm-herotitle{margin:var(--space-1) 0 0;font-size:20px;line-height:28px;font-weight:700}',
+      '.hm-meta{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.hm-text{margin:0;font-size:17px;line-height:26px}',
+      '.hm-when{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--space-2);margin-top:var(--space-2);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--brand-tint)}',
+      '.hm-whenbig{font-size:20px;line-height:28px;font-weight:700}',
+      '.hm-actions{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-2)}',
+      '.hm-section{display:flex;flex-direction:column;gap:var(--space-3)}',
+      '.hm-sechead{display:flex;align-items:center;justify-content:space-between}',
+      '.hm-h2{margin:0;font-size:20px;line-height:28px;font-weight:700}',
+      '.hm-more{display:inline-flex;align-items:center;min-height:var(--tap-min);color:var(--brand);font-size:16px;font-weight:700;text-decoration:none}',
+      '.hm-panel{border-radius:var(--radius-md);background:var(--surface-200);padding:0 var(--space-3)}',
+      '.hm-list{margin:0;padding:0;list-style:none}',
+      '.hm-list li+li{border-top:1px solid var(--line)}',
+      '.hm-row{display:flex;align-items:center;gap:var(--space-3);min-height:var(--tap-min);padding:var(--space-3) 0;color:var(--ink);text-decoration:none}',
+      '.hm-row:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.hm-rowbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}',
+      '.hm-rowtitle{font-size:17px;line-height:26px;font-weight:700}',
+      '.hm-rowtitle--read{font-weight:400}',
+      '.hm-day{flex:none;width:56px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--radius-circle)}',
+      '.hm-day--today{background:var(--brand);color:var(--on-brand)}',
+      '.hm-daynum{font-size:17px;line-height:20px;font-weight:700}',
+      '.hm-daywk{font-size:14px;line-height:18px;font-weight:700}',
+      '.hm-day:not(.hm-day--today) .hm-daywk{color:var(--ink-muted)}',
+      '.hm-file{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-4) 0}',
+      '.hm-filetop{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}',
+      '.hm-albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}',
+      '.hm-search{display:flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border-radius:var(--radius-pill);background:var(--surface-300);box-shadow:var(--shadow-inset);color:var(--ink-muted)}',
+      '.hm-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:400 17px/26px var(--font-sans);outline:none}',
+      '.hm-search input::placeholder{color:var(--ink-muted)}',
+      '.hm-search:focus-within{outline:2px solid var(--brand);outline-offset:2px}',
+      '.hm-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}',
+      '.hm-tile{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);min-height:96px;box-sizing:border-box;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface-200);color:var(--ink);text-decoration:none;font-size:17px;line-height:24px;font-weight:700}',
+      '.hm-tile:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.hm-tileicon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-circle);background:var(--brand-tint);color:var(--brand)}',
+      '.hm-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);padding:var(--space-1) var(--space-1) var(--space-4);background:var(--surface-200);border-top:1px solid var(--line);margin:0;list-style:none}',
+      '.hm-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border-radius:var(--radius-md);color:var(--ink-muted);font-size:14px;line-height:18px;font-weight:700;text-decoration:none}',
+      '.hm-tab[aria-current=page]{color:var(--ink)}',
+      '.hm-tab[aria-current=page] svg{color:var(--brand)}',
+      '.hm-tab:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}',
+      '.hm-dotwrap{position:relative;display:inline-flex}',
+      '.hm-dot{position:absolute;top:-6px;right:-10px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:var(--radius-pill);background:var(--success);color:var(--on-brand);font-size:14px;line-height:20px;font-weight:700;text-align:center}'
+    ].join('\n');
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var h = React.createElement;
+    var P = window.Presbytery;
+
+    function Icon(props) {
+      return h('svg', { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, style: { flex: 'none' } },
+        props.d.map(function (d, i) { return h('path', { key: i, d: d }); }));
+    }
+    var I = {
+      home: ['M3 10.5 12 3l9 7.5', 'M5 9v12h14V9', 'M10 21v-6h4v6'],
+      notice: ['M4 10v4h3l6 4V6L7 10H4z', 'M17 9a4 4 0 0 1 0 6', 'M19.5 6.5a8 8 0 0 1 0 11'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+      album: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      vote: ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M8.5 12l2.5 2.5 4.5-5'],
+      files: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      search: ['M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z', 'M20 20l-4-4'],
+      download: ['M12 4v11', 'M7 10l5 5 5-5', 'M5 20h14'],
+      menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
+      members: ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M2 21v-1a6 6 0 0 1 12 0v1', 'M16 3.5a4 4 0 0 1 0 7', 'M22 21v-1a6 6 0 0 0-4-5.6'],
+      apply: ['M9 4h6v3H9z', 'M7 5H5v16h14V5h-2', 'M9 14l2 2 4-4']
+    };
+    var quick = [
+      { label: '공지 알림', icon: 'notice' },
+      { label: '서식 내려받기', icon: 'download' },
+      { label: '사진 올리기', icon: 'album' },
+      { label: '회원 명부', icon: 'members' }
+    ];
+    var family = [
+      { tone: 'neutral', c: '애사', t: '은혜교회 박정호 장로 모친 소천', m: '발인 12.06(주일) 오전 7시' },
+      { tone: 'brand', c: '경사', t: '소망교회 이민재 장로 장남 결혼', m: '12.12(토) 오후 1시 · 소망교회' },
+      { tone: 'neutral', c: '기도 요청', t: '사랑교회 최동석 장로 수술 후 회복 중', m: '함께 기도해 주십시오' }
+    ];
+
+    var tabs = [
+      { label: '홈', icon: 'home', current: true },
+      { label: '공지', icon: 'notice' },
+      { label: '일정', icon: 'calendar' },
+      { label: '앨범', icon: 'album' },
+      { label: '투표', icon: 'vote', count: 2 },
+      { label: '자료', icon: 'files' }
+    ];
+    var events = [
+      { d: '12.04', w: '금', today: true, t: '12월 임원회', m: '오늘 오후 7시 · 노회관 2층 회의실' },
+      { d: '12.10', w: '목', t: '수련회 장소 투표 마감', m: '오후 6시 · 홈페이지 투표' },
+      { d: '12.13', w: '주일', t: '성탄 연합 찬양예배', m: '오후 3시 · 노회관 대예배실' }
+    ];
+    var notices = [
+      { t: '12월 임원회 안건 안내', m: '서기 · 12.03(목) · 첨부 1' },
+      { t: '성탄 연합 찬양예배 참가 안내', m: '총무 · 12.01(화)' },
+      { t: '2026년 회비 납부 현황', m: '회계 · 11.28(토) · 첨부 1', read: true }
+    ];
+    var files = [
+      { c: '받은공문', tone: 'brand', t: '총회-2026-1187 2027년 총회 일정 안내', m: '12.02 · PDF · 340KB' },
+      { c: '발송공문', tone: 'success', t: '제2026-041호 제119회 정기노회 소집 통지', m: '12.04 · HWP · 88KB' },
+      { c: '회의록', tone: 'warning', t: '제118회 정기노회 회의록', m: '10.20 · HWP · 1.2MB' }
+    ];
+    var albums = [
+      { t: '제118회 정기노회', d: '10.15', n: 48 },
+      { t: '목사 장로 수련회', d: '08.20', n: 32 },
+      { t: '은퇴 감사예배', d: '06.07', n: 17 },
+      { t: '부활절 연합예배', d: '04.05', n: 26 }
+    ];
+
+    /* 예시 이름(가상) — 마감된 투표 결과의 선택지별 투표자 */
+    var SUR = ['김', '이', '박', '최', '정', '강', '조', '윤', '장', '임', '한', '오', '서', '신', '권', '황', '안', '송', '류', '홍'];
+    var GIV = ['정호', '영수', '성민', '재훈', '상철', '동욱', '명수', '병철', '종근', '광수', '용기', '석진', '형준', '태식', '기선', '현우', '승호', '진만', '덕수', '희철', '문식', '창호', '경택', '인규'];
+    function names(seed, n) {
+      var out = [], seen = {}, k = seed * 7 + 3;
+      while (out.length < n) {
+        k = (k * 31 + 17) % 9973;
+        var nm = SUR[k % SUR.length] + GIV[(k >> 3) % GIV.length];
+        if (seen[nm]) { nm = nm + ' (' + ['강동', '성내', '천호', '명일', '암사', '길동'][k % 6] + '교회)'; }
+        if (seen[nm]) continue;
+        seen[nm] = 1; out.push(nm);
+      }
+      return out.sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+    }
+    var CLOSED_VOTE = {
+      title: '노회 홈페이지 개편안 승인',
+      result: '찬성 다수로 승인되었습니다.',
+      options: [
+        { id: 'yes', label: '찬성', votes: 142, voters: names(31, 142) },
+        { id: 'no', label: '반대', votes: 18, voters: names(32, 18) },
+        { id: 'abs', label: '기권', votes: 9, voters: names(33, 9) }
+      ]
+    };
+
+    function SectionHead(title, more) {
+      return h('div', { className: 'hm-sechead' },
+        h('h2', { className: 'hm-h2' }, title),
+        h('a', { className: 'hm-more', href: '#' }, more || '전체 보기'));
+    }
+
+    function Phone() {
+      return h('div', { className: 'hm-phone' },
+        h('div', { className: 'hm-scroll' },
+          h('header', { className: 'hm-head' },
+            h('img', { className: 'hm-logo', src: LOGO, alt: '' }),
+            h('a', { className: 'hm-name', href: '#' }, '서울강동노회 장로회'),
+            h(P.Button, { variant: 'outline', icon: h(Icon, { d: I.menu }) }, '메뉴')),
+
+          h('main', { className: 'hm-body' },
+            h('div', { style: { display: 'flex', flexDirection: 'column', gap: 16 } },
+              h('div', null,
+                h('p', { className: 'hm-date' }, '2026년 12월 4일(금)'),
+                h('h1', { className: 'hm-h1' }, '평안하십니까,', h('br'), '장로님')),
+              h('label', { className: 'hm-search' },
+                h(Icon, { d: I.search }),
+                h('span', { className: 'pb-vote__legend' }, '검색'),
+                h('input', { type: 'search', placeholder: '공지·자료 검색' }))),
+
+            h('section', { className: 'hm-hero', 'aria-label': '중요 공지' },
+              h('div', null, h(P.Badge, { tone: 'warning' }, '중요')),
+              h('h2', { className: 'hm-herotitle' }, '제2026-041호 제119회 정기노회 소집 통지'),
+              h('p', { className: 'hm-meta' }, '서기 · 12.04(금) · 첨부 2'),
+              h('div', { className: 'hm-when' },
+                h('span', { className: 'hm-whenbig' }, '2027.04.13(화) 오전 10시'),
+                h('span', { className: 'hm-meta' }, '노회관 대예배실')),
+              h('div', { className: 'hm-actions' },
+                h(P.Button, { variant: 'secondary', fullWidth: true }, '자세히 보기'),
+                h(P.Button, { variant: 'outline', fullWidth: true, icon: h(Icon, { d: I.download }) }, '첨부 내려받기'))),
+
+            h('nav', { className: 'hm-quick', 'aria-label': '자주 찾는 메뉴' },
+              quick.map(function (q) {
+                return h('a', { key: q.label, className: 'hm-tile', href: '#' },
+                  h('span', { className: 'hm-tileicon' }, h(Icon, { d: I[q.icon] })), q.label);
+              })),
+
+            h('section', { className: 'hm-section' },
+              SectionHead('진행 중인 투표'),
+              h(P.VoteCard, {
+                status: 'open',
+                readOnly: true,
+                title: '2027년 봄 노회 수련회 장소',
+                deadline: '12.10(목) 오후 6시',
+                options: [
+                  { id: 'a', label: '강원 평창 수련원', votes: 41 },
+                  { id: 'b', label: '충남 아산 연수원', votes: 58 },
+                  { id: 'c', label: '경기 가평 기도원', votes: 23 }
+                ]
+              })),
+
+            h('section', { className: 'hm-section' },
+              SectionHead('최근 투표 결과', '결과 모두 보기'),
+              h(P.VoteCard, {
+                status: 'closed',
+                title: CLOSED_VOTE.title,
+                deadline: '11.20(금) 오후 6시',
+                description: CLOSED_VOTE.result,
+                options: CLOSED_VOTE.options
+              })),
+
+            h('section', { className: 'hm-section' },
+              SectionHead('다가오는 일정'),
+              h('div', { className: 'hm-panel' },
+                h('ul', { className: 'hm-list' },
+                  events.map(function (e) {
+                    return h('li', { key: e.d },
+                      h('a', { className: 'hm-row', href: '#' },
+                        h('span', { className: 'hm-day' + (e.today ? ' hm-day--today' : '') },
+                          h('span', { className: 'hm-daynum' }, e.d),
+                          h('span', { className: 'hm-daywk' }, e.w)),
+                        h('span', { className: 'hm-rowbody' },
+                          h('span', { className: 'hm-rowtitle' }, e.t),
+                          h('span', { className: 'hm-meta' }, e.m))));
+                  })))),
+
+            h('section', { className: 'hm-section' },
+              SectionHead('최근 공지'),
+              h('div', { className: 'hm-panel' },
+                h('ul', { className: 'hm-list' },
+                  notices.map(function (n) {
+                    return h('li', { key: n.t },
+                      h('a', { className: 'hm-row', href: '#' },
+                        h('span', { className: 'hm-rowbody' },
+                          h('span', { className: 'hm-rowtitle' + (n.read ? ' hm-rowtitle--read' : '') }, n.t),
+                          h('span', { className: 'hm-meta' }, n.m))));
+                  })))),
+
+            h('section', { className: 'hm-section' },
+              SectionHead('애경사 알림'),
+              h('div', { className: 'hm-panel' },
+                h('ul', { className: 'hm-list' },
+                  family.map(function (f) {
+                    return h('li', { key: f.t },
+                      h('a', { className: 'hm-row', href: '#' },
+                        h('span', { className: 'hm-rowbody' },
+                          h('span', null, h(P.Badge, { tone: f.tone }, f.c)),
+                          h('span', { className: 'hm-rowtitle' }, f.t),
+                          h('span', { className: 'hm-meta' }, f.m))));
+                  })))),
+
+            h('section', { className: 'hm-section' },
+              SectionHead('최근 자료'),
+              h('div', { className: 'hm-panel' },
+                h('ul', { className: 'hm-list' },
+                  files.map(function (f) {
+                    return h('li', { key: f.t },
+                      h('div', { className: 'hm-file' },
+                        h('div', { className: 'hm-filetop' },
+                          h(P.Badge, { tone: f.tone }, f.c),
+                          h('span', { className: 'hm-meta' }, f.m)),
+                        h('span', { className: 'hm-rowtitle' }, f.t),
+                        h(P.Button, { variant: 'secondary', fullWidth: true, icon: h(Icon, { d: I.download }) }, '내려받기')));
+                  })))),
+
+            h('section', { className: 'hm-section' },
+              SectionHead('앨범', '모두 보기'),
+              h('div', { className: 'hm-albums' },
+                albums.map(function (a) {
+                  return h(P.Card, { key: a.t, href: '#', mediaLabel: '사진 ' + a.n + '장', title: a.t, meta: a.d + ' · ' + a.n + '장' });
+                }))))),
+
+        h('nav', { 'aria-label': '주 메뉴' },
+          h('ul', { className: 'hm-tabbar' },
+            tabs.map(function (t) {
+              return h('li', { key: t.label },
+                h('a', { className: 'hm-tab', href: '#', 'aria-current': t.current ? 'page' : undefined },
+                  h('span', { className: 'hm-dotwrap' },
+                    h(Icon, { d: I[t.icon] }),
+                    t.count ? h('span', { className: 'hm-dot', 'aria-label': '진행 중인 투표 ' + t.count + '건' }, t.count) : null),
+                  t.label));
+            }))));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { className: 'hm-stage' }, h(Phone)));
+  })();
+</script>

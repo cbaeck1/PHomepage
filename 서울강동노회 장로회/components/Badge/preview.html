@@ -1,0 +1,22 @@
+<!-- @dsCard group="Display" height=96 subtitle="상태 · 자료 분류" -->
+<div id="root" style="padding:24px;background:var(--surface-100);"></div>
+<script>
+  (function () {
+    var h = React.createElement;
+    var Badge = window.Presbytery.Badge;
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 8 } },
+        h(Badge, { tone: 'success' }, '진행 중'),
+        h(Badge, { tone: 'brand' }, '예정'),
+        h(Badge, { tone: 'warning' }, '중요'),
+        h(Badge, { tone: 'danger' }, '마감'),
+        h(Badge, { tone: 'neutral' }, '양식'),
+        h('span', { style: { width: 16 } }),
+        h(Badge, { tone: 'brand' }, '받은공문'),
+        h(Badge, { tone: 'success' }, '발송공문'),
+        h(Badge, { tone: 'warning' }, '회의록'),
+        h(Badge, { tone: 'neutral' }, '양식')
+      )
+    );
+  })();
+</script>

@@ -1,0 +1,21 @@
+<!-- @dsCard group="Actions" height=640 subtitle="공유하기 버튼과 보내기 창 · 애경사 안내" -->
+<div id="root" style="padding:24px;min-height:592px;background:var(--surface-100);"></div>
+<script>
+  (function () {
+    var h = React.createElement;
+    var ShareButton = window.Presbytery.ShareButton;
+    var Button = window.Presbytery.Button;
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' } },
+        h(Button, { variant: 'secondary' }, '목록으로'),
+        h(ShareButton, {
+          title: '은혜교회 박영호 장로 모친 소천',
+          url: 'https://seoulgd-elders.kr/news/e1',
+          note: '가족이 동의한 소식입니다. 전할 때도 가족의 뜻을 살펴 주십시오.',
+          defaultOpen: true
+        }),
+        h(ShareButton, { title: '송년 산행 안내', url: 'https://seoulgd-elders.kr/groups/hiking/12', variant: 'outline' })
+      )
+    );
+  })();
+</script>

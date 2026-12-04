@@ -1,0 +1,20 @@
+# Local agent / tool settings & runtime caches
+.gemini/
+.taste-skill/
+
+# Impeccable ephemeral state
+**/.impeccable/config.local.json
+**/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+**/.impeccable/*.png
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.impeccable/live/server.json
+**/.impeccable/live/sessions/
+**/.impeccable/live/previews/
+
+# Archives & OS files
+*.zip
+.DS_Store
+Thumbs.db
+node_modules/

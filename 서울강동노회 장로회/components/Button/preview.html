@@ -1,0 +1,23 @@
+<!-- @dsCard group="Actions" height=180 subtitle="주요 · 보조 · 테두리 · 위험" -->
+<div id="root" style="padding:24px;background:var(--surface-100);"></div>
+<script>
+  (function () {
+    var h = React.createElement;
+    var Button = window.Presbytery.Button;
+    var row = { display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' };
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: 16 } },
+        h('div', { style: row },
+          h(Button, null, '투표하기'),
+          h(Button, { variant: 'secondary' }, '내려받기'),
+          h(Button, { variant: 'outline' }, '일정 추가'),
+          h(Button, { variant: 'danger' }, '삭제')
+        ),
+        h('div', { style: row },
+          h(Button, { size: 'lg' }, '글쓰기'),
+          h(Button, { disabled: true }, '투표 마감')
+        )
+      )
+    );
+  })();
+</script>

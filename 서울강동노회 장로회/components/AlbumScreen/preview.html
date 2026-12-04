@@ -1,0 +1,280 @@
+<!-- @dsCard group="Pages" page height=1240 width=1280 subtitle="앨범 · 데스크톱 · 앨범 목록 → 사진 → 크게 보기, 동영상 (눌러 보세요)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var LOGO = '/_blob/da1e228f93d992570fa05eed228b3def';
+    var css = [
+      '.al{position:relative;display:flex;min-height:1240px;background:var(--surface-100);color:var(--ink);font-family:var(--font-sans)}',
+      '.al-side{flex:none;width:var(--sidebar-width);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-6) var(--space-4);background:var(--surface-200)}',
+      '.al-brand{display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-2);color:var(--ink);text-decoration:none}',
+      '.al-logo{flex:none;width:40px;height:40px;border-radius:var(--radius-circle);object-fit:cover;background:#ffffff}',
+      '.al-brandname{font-size:18px;line-height:24px;font-weight:700}',
+      '.al-nav{display:flex;flex-direction:column;gap:var(--space-1);margin:0;padding:0;list-style:none}',
+      '.al-navgroup{margin:var(--space-2) 0 0;padding:0 var(--space-3);font-size:14px;line-height:20px;font-weight:700;color:var(--ink-muted)}',
+      '.al-navlink{display:flex;align-items:center;gap:var(--space-3);min-height:var(--tap-min);padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--ink-muted);font-size:17px;line-height:22px;text-decoration:none}',
+      '.al-navlink:hover{color:var(--ink);background:var(--surface-300)}',
+      '.al-navlink:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.al-navlink[aria-current=page]{color:var(--ink);font-weight:700;background:var(--surface-400)}',
+      '.al-navlink[aria-current=page] svg{color:var(--brand)}',
+      '.al-navlink .pb-badge{margin-left:auto}',
+      '.al-me{margin-top:auto;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-2) 0;border-top:1px solid var(--line)}',
+      '.al-avatar{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-circle);background:var(--surface-400);font-weight:700}',
+      '.al-main{flex:1;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-10)}',
+      '.al-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4)}',
+      '.al-h1{margin:0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-0.5px}',
+      '.al-sub{margin:var(--space-1) 0 0;font-size:17px;line-height:26px;color:var(--ink-muted)}',
+      '.al-meta{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.al-tools{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}',
+      '.al-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.al-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer}',
+      '.al-chip:hover{background:var(--surface-400)}',
+      '.al-chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.al-chip[aria-pressed=true]{background:var(--ink);color:var(--surface-100)}',
+      '.al-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3)}',
+      '.al-card{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-3);border:0;border-radius:var(--radius-md);background:var(--surface-200);color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer;transition:background-color .15s,box-shadow .15s}',
+      '.al-card:hover{background:var(--surface-400);box-shadow:var(--shadow-card)}',
+      '.al-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.al-ph{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;border-radius:var(--radius-md);color:var(--ink-muted);overflow:hidden}',
+      '.al-ph--wide{aspect-ratio:16/9}',
+      '.al-ph0{background:var(--brand-tint)}',
+      '.al-ph1{background:var(--success-tint)}',
+      '.al-ph2{background:var(--warning-tint)}',
+      '.al-ph3{background:var(--surface-400)}',
+      '.al-phlabel{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);font-size:14px;line-height:20px;font-weight:700}',
+      '.al-count{position:absolute;right:var(--space-2);bottom:var(--space-2);padding:2px var(--space-2);border-radius:var(--radius-sm);background:var(--surface-100);color:var(--ink);font-size:14px;line-height:20px;font-weight:700}',
+      '.al-play{position:absolute;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:var(--radius-circle);background:var(--brand);color:var(--on-brand)}',
+      '.al-cardtitle{font-size:17px;line-height:26px;font-weight:700}',
+      '.al-photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-2)}',
+      '.al-photo{padding:0;border:0;border-radius:var(--radius-md);background:transparent;cursor:pointer}',
+      '.al-photo:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.al-photo:hover .al-ph{box-shadow:var(--shadow-card);filter:brightness(1.1)}',
+      '.al-albhead{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4)}',
+      '.al-albtitle{margin:var(--space-2) 0 0;font-size:24px;line-height:34px;font-weight:700}',
+      '.al-viewer{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6) var(--space-10);box-sizing:border-box;background:var(--surface-100)}',
+      '.al-vbar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}',
+      '.al-vcount{font-size:20px;line-height:28px;font-weight:700}',
+      '.al-vstage{display:flex;align-items:center;gap:var(--space-6)}',
+      '.al-vstage .al-ph{flex:1;aspect-ratio:4/3;max-height:820px;box-shadow:var(--shadow-dialog)}',
+      '.al-vnav{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);border:0;background:transparent;color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer}',
+      '.al-vnav:disabled{opacity:.4;cursor:default}',
+      '.al-vnav:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:var(--radius-md)}',
+      '.al-vcircle{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:var(--radius-circle);background:var(--surface-300)}',
+      '.al-vnav:not(:disabled):hover .al-vcircle{background:var(--surface-400)}',
+      '.al-caption{margin:0;text-align:center;font-size:17px;line-height:26px}',
+      '.al-player{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6);border-radius:var(--radius-lg);background:var(--surface-200)}'
+    ].join('\n');
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var h = React.createElement;
+    var P = window.Presbytery;
+
+    function Icon(props) {
+      var s = props.size || 24;
+      return h('svg', { width: s, height: s, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, style: { flex: 'none' } },
+        props.d.map(function (d, i) { return h('path', { key: i, d: d }); }));
+    }
+    var I = {
+      home: ['M3 10.5 12 3l9 7.5', 'M5 9v12h14V9', 'M10 21v-6h4v6'],
+      notice: ['M4 10v4h3l6 4V6L7 10H4z', 'M17 9a4 4 0 0 1 0 6', 'M19.5 6.5a8 8 0 0 1 0 11'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+      album: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      vote: ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M8.5 12l2.5 2.5 4.5-5'],
+      files: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      members: ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M2 21v-1a6 6 0 0 1 12 0v1', 'M16 3.5a4 4 0 0 1 0 7', 'M22 21v-1a6 6 0 0 0-4-5.6'],
+      letter: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 'M3 7l9 6 9-6'],
+      info: ['M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z', 'M12 11v5', 'M12 7.5v.5'],
+      chat: ['M4 5h16v11H9l-5 4z'],
+      flag: ['M5 21V4', 'M5 4h11l-2 4 2 4H5'],
+      back: ['M15 6l-6 6 6 6'],
+      next: ['M9 6l6 6-6 6'],
+      close: ['M6 6l12 12', 'M18 6L6 18'],
+      download: ['M12 4v11', 'M7 10l5 5 5-5', 'M5 20h14'],
+      upload: ['M12 20V9', 'M7 14l5-5 5 5', 'M5 4h14'],
+      play: ['M8 5v14l11-7z']
+    };
+
+    var nav = [
+      { label: '홈', icon: 'home' },
+      { label: '공지사항', icon: 'notice' },
+      { label: '일정', icon: 'calendar' },
+      { label: '앨범', icon: 'album', current: true },
+      { label: '투표', icon: 'vote', badge: h(P.Badge, { tone: 'success' }, '진행 2') },
+      { label: '자료실', icon: 'files' },
+      { label: '애경사', icon: 'letter' },
+      { label: '회원', icon: 'members' }
+    ];
+    var navMore = [
+      { label: '장로회 소개', icon: 'info' },
+      { label: '자유게시판', icon: 'chat' },
+      { label: '산하 단체', icon: 'flag' }
+    ];
+
+    var ALBUMS = [
+      { id: 'a1', y: 2026, t: '제118회 정기노회', d: '2026.10.15(목)', place: '노회관 대예배실', n: 48, by: '서기' },
+      { id: 'a2', y: 2026, t: '목사 장로 수련회', d: '2026.08.20(목)', place: '강원 평창 수련원', n: 32, by: '총무' },
+      { id: 'a3', y: 2026, t: '은퇴 감사예배', d: '2026.06.07(주일)', place: '노회관 대예배실', n: 17, by: '서기' },
+      { id: 'a4', y: 2026, t: '부활절 연합예배', d: '2026.04.05(주일)', place: '노회관 대예배실', n: 26, by: '서기' },
+      { id: 'a5', y: 2026, t: '신년 하례회', d: '2026.01.09(금)', place: '노회관 대예배실', n: 21, by: '총무' },
+      { id: 'a6', y: 2025, t: '성탄 연합 찬양예배', d: '2025.12.14(주일)', place: '노회관 대예배실', n: 30, by: '서기' },
+      { id: 'a7', y: 2025, t: '장로 부부 송년 모임', d: '2025.12.20(토)', place: '노회관 식당', n: 24, by: '총무' },
+      { id: 'a8', y: 2025, t: '제117회 정기노회', d: '2025.10.14(화)', place: '노회관 대예배실', n: 40, by: '서기' }
+    ];
+    var VIDEOS = [
+      { id: 'v1', y: 2026, t: '수련회 특강 「장로의 기도」', d: '2026.08.20(목)', len: '46분 15초' },
+      { id: 'v2', y: 2026, t: '은퇴 감사예배 영상', d: '2026.06.07(주일)', len: '5분 20초' },
+      { id: 'v3', y: 2026, t: '신년 하례회 회장 인사', d: '2026.01.09(금)', len: '8분 42초' },
+      { id: 'v4', y: 2025, t: '성탄 연합 찬양예배 실황', d: '2025.12.14(주일)', len: '1시간 12분' }
+    ];
+
+    function Ph(props) {
+      return h('span', { className: 'al-ph al-ph' + (props.i % 4) + (props.wide ? ' al-ph--wide' : '') },
+        props.play
+          ? h('span', { className: 'al-play' }, h(Icon, { d: I.play, size: 28 }))
+          : h('span', { className: 'al-phlabel' }, h(Icon, { d: I.album }), props.label),
+        props.count ? h('span', { className: 'al-count' }, props.count) : null);
+    }
+
+    function Sidebar() {
+      return h('nav', { className: 'al-side', 'aria-label': '주 메뉴' },
+        h('a', { className: 'al-brand', href: '#' },
+          h('img', { className: 'al-logo', src: LOGO, alt: '' }),
+          h('span', { className: 'al-brandname' }, '서울강동노회', h('br'), '장로회')),
+        h('ul', { className: 'al-nav' },
+          nav.map(function (n) {
+            return h('li', { key: n.label },
+              h('a', { className: 'al-navlink', href: '#', 'aria-current': n.current ? 'page' : undefined },
+                h(Icon, { d: I[n.icon] }), n.label, n.badge || null));
+          })),
+        h('div', null,
+          h('p', { className: 'al-navgroup' }, '더 보기'),
+          h('ul', { className: 'al-nav' },
+            navMore.map(function (n) {
+              return h('li', { key: n.label },
+                h('a', { className: 'al-navlink', href: '#' }, h(Icon, { d: I[n.icon] }), n.label));
+            }))),
+        h('div', { className: 'al-me' },
+          h('div', { style: { flex: 1, minWidth: 0 } },
+            h('div', { style: { fontWeight: 700 } }, '누구나 볼 수 있습니다'),
+            h('div', { className: 'al-meta' }, '글은 임원이 올리고, 사진은 누구나 올립니다.'))));
+    }
+
+    function Chips(props) {
+      return h('ul', { className: 'al-chips', 'aria-label': props.label },
+        props.items.map(function (it) {
+          return h('li', { key: it },
+            h('button', { type: 'button', className: 'al-chip', 'aria-pressed': props.value === it, onClick: function () { props.onChange(it); } }, it));
+        }));
+    }
+
+    function ListView(props) {
+      var kind = props.kind, year = props.year;
+      var items = (kind === '활동 사진' ? ALBUMS : VIDEOS).filter(function (a) { return year === '전체' || String(a.y) === year; });
+      return h(React.Fragment, null,
+        h('div', { className: 'al-head' },
+          h('div', null,
+            h('h1', { className: 'al-h1' }, '앨범'),
+            h('p', { className: 'al-sub' }, '장로회 행사 사진과 동영상입니다. 누구나 새 앨범을 올릴 수 있고, 올린 뒤에는 고칠 수 없습니다.')),
+          h(P.Button, { icon: h(Icon, { d: I.upload }) }, '사진 올리기')),
+        h('div', { className: 'al-tools' },
+          h(Chips, { label: '종류', items: ['활동 사진', '동영상'], value: kind, onChange: props.setKind }),
+          h(Chips, { label: '연도', items: ['전체', '2026', '2025'], value: year, onChange: props.setYear })),
+        h('div', { className: 'al-grid' },
+          items.map(function (a, i) {
+            return h('button', { key: a.id, type: 'button', className: 'al-card', onClick: function () { props.open(a.id); } },
+              kind === '활동 사진'
+                ? h(Ph, { i: i, label: '대표 사진', count: '사진 ' + a.n + '장' })
+                : h(Ph, { i: i, wide: true, play: true, count: a.len }),
+              h('span', { style: { display: 'flex', flexDirection: 'column', gap: 2, padding: '0 4px 4px' } },
+                h('span', { className: 'al-cardtitle' }, a.t),
+                h('span', { className: 'al-meta' }, kind === '활동 사진' ? a.d + ' · ' + a.place : a.d + ' · ' + a.len)));
+          })));
+    }
+
+    function AlbumView(props) {
+      var a = ALBUMS.filter(function (x) { return x.id === props.id; })[0];
+      var s = React.useState(12), shown = s[0], setShown = s[1];
+      var photos = [];
+      for (var i = 1; i <= Math.min(shown, a.n); i++) photos.push(i);
+      return h(React.Fragment, null,
+        h('div', null, h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.back }), onClick: props.back }, '앨범 목록')),
+        h('div', { className: 'al-albhead' },
+          h('div', null,
+            h(P.Badge, { tone: 'neutral' }, '활동 사진'),
+            h('h1', { className: 'al-albtitle' }, a.t),
+            h('p', { className: 'al-meta' }, a.d + ' · ' + a.place + ' · 사진 ' + a.n + '장 · 올린 사람 ' + a.by)),
+          h('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
+            h(P.ShareButton, { title: a.t, url: 'https://seoulgd-elders.kr/album/' + a.id }),
+            h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.download }) }, '사진 모두 내려받기'))),
+        h('div', { className: 'al-photos' },
+          photos.map(function (n) {
+            return h('button', { key: n, type: 'button', className: 'al-photo', 'aria-label': '사진 ' + n + ' 크게 보기', onClick: function () { props.view(n); } },
+              h(Ph, { i: n, label: '사진 ' + n }));
+          })),
+        shown < a.n
+          ? h('div', { style: { display: 'flex', justifyContent: 'center' } },
+              h(P.Button, { variant: 'secondary', size: 'lg', onClick: function () { setShown(Math.min(a.n, shown + 12)); } }, '사진 더 보기 (' + (a.n - shown) + '장 남음)'))
+          : null);
+    }
+
+    function Viewer(props) {
+      var a = ALBUMS.filter(function (x) { return x.id === props.id; })[0];
+      var n = props.n;
+      React.useEffect(function () {
+        function onKey(e) {
+          if (e.key === 'ArrowLeft' && n > 1) props.go(n - 1);
+          if (e.key === 'ArrowRight' && n < a.n) props.go(n + 1);
+          if (e.key === 'Escape') props.close();
+        }
+        window.addEventListener('keydown', onKey);
+        return function () { window.removeEventListener('keydown', onKey); };
+      }, [n]);
+      return h('div', { className: 'al-viewer', role: 'dialog', 'aria-modal': true, 'aria-label': a.t + ' 사진 ' + n },
+        h('div', { className: 'al-vbar' },
+          h('span', { className: 'al-vcount' }, a.t + ' · ' + n + ' / ' + a.n),
+          h('div', { style: { display: 'flex', gap: 8 } },
+            h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.download }) }, '이 사진 내려받기'),
+            h(P.Button, { variant: 'outline', icon: h(Icon, { d: I.close }), onClick: props.close }, '닫기'))),
+        h('div', { className: 'al-vstage' },
+          h('button', { type: 'button', className: 'al-vnav', disabled: n <= 1, onClick: function () { props.go(n - 1); } },
+            h('span', { className: 'al-vcircle' }, h(Icon, { d: I.back })), '이전'),
+          h(Ph, { i: n, label: '사진 ' + n }),
+          h('button', { type: 'button', className: 'al-vnav', disabled: n >= a.n, onClick: function () { props.go(n + 1); } },
+            h('span', { className: 'al-vcircle' }, h(Icon, { d: I.next })), '다음')),
+        h('p', { className: 'al-caption' }, a.d + ' · ' + a.place),
+        h('p', { className: 'al-meta', style: { textAlign: 'center' } }, '키보드 ← → 로 넘기고, Esc로 닫을 수 있습니다.'));
+    }
+
+    function VideoView(props) {
+      var v = VIDEOS.filter(function (x) { return x.id === props.id; })[0];
+      return h(React.Fragment, null,
+        h('div', null, h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.back }), onClick: props.back }, '동영상 목록')),
+        h('div', { className: 'al-player' },
+          h(Ph, { i: 0, wide: true, play: true }),
+          h('div', null,
+            h(P.Badge, { tone: 'neutral' }, '동영상'),
+            h('h1', { className: 'al-albtitle' }, v.t),
+            h('p', { className: 'al-meta' }, v.d + ' · ' + v.len)),
+          h('div', null, h(P.ShareButton, { title: v.t, url: 'https://seoulgd-elders.kr/album/' + v.id })),
+          h('p', { style: { margin: 0, fontSize: 17, lineHeight: '26px' } }, '화면 가운데 단추를 누르면 재생됩니다. 소리가 작으면 화면 아래 음량 단추로 키워 주십시오.')));
+    }
+
+    function App() {
+      var s1 = React.useState('활동 사진'), kind = s1[0], setKind = s1[1];
+      var s2 = React.useState('전체'), year = s2[0], setYear = s2[1];
+      var s3 = React.useState(null), openId = s3[0], setOpenId = s3[1];
+      var s4 = React.useState(null), photo = s4[0], setPhoto = s4[1];
+      var content;
+      if (!openId) content = h(ListView, { kind: kind, setKind: setKind, year: year, setYear: setYear, open: setOpenId });
+      else if (openId.charAt(0) === 'v') content = h(VideoView, { id: openId, back: function () { setOpenId(null); } });
+      else content = h(AlbumView, { id: openId, back: function () { setOpenId(null); }, view: setPhoto });
+      return h('div', { className: 'al' },
+        h(Sidebar),
+        h('main', { className: 'al-main' }, content),
+        openId && photo ? h(Viewer, { id: openId, n: photo, go: setPhoto, close: function () { setPhoto(null); } }) : null);
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+  })();
+</script>

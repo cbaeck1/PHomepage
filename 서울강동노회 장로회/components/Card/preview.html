@@ -1,0 +1,21 @@
+<!-- @dsCard group="Display" height=400 width=960 subtitle="앨범 카드 · 공지 카드" -->
+<div id="root" style="padding:24px;background:var(--surface-100);"></div>
+<script>
+  (function () {
+    var h = React.createElement;
+    var P = window.Presbytery;
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, alignItems: 'start' } },
+        h(P.Card, { href: '#', mediaLabel: '사진 48장', title: '제118회 정기노회', meta: '2026.10.15 · 사진 48장' }),
+        h(P.Card, { href: '#', mediaLabel: '사진 32장', title: '목사 장로 수련회', meta: '2026.08.20 · 사진 32장' }),
+        h(P.Card, { href: '#', mediaLabel: '사진 17장', title: '은퇴 감사예배', meta: '2026.06.07 · 사진 17장' }),
+        h(P.Card, {
+          href: '#',
+          badge: h(P.Badge, { tone: 'warning' }, '중요'),
+          title: '제2026-041호 제119회 정기노회 소집 통지',
+          meta: '서기 · 2026.12.04(금) · 첨부 2'
+        }, '2027.04.13(화) 오전 10시, 노회관 대예배실에서 개회합니다.')
+      )
+    );
+  })();
+</script>

@@ -1,0 +1,46 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: var(--surface-100); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--surface-100); }
+  .art { position: absolute; inset: 0; }
+  .blue { fill: var(--logo-blue); }
+  .green { fill: var(--logo-green); }
+  .gold { fill: var(--logo-gold); }
+  .red { fill: var(--logo-red); }
+  .ground { fill: var(--surface-100); }
+  .text { position: absolute; left: 40px; bottom: 40px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-sans); font-weight: 700; font-size: 72px; line-height: .95; letter-spacing: -0.02em; color: var(--ink); }
+  .tag { margin: 16px 0 0; font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <!--
+    blocks: logo-blue tall pill 200 wide (5 × space-10) bleeding off the top — the seal's sky-blue field takes the biggest block; logo-green disc 128; logo-gold pill 64 tall bleeding right; logo-red disc 48 and logo-green half-pill 48 as small satellites; ≈ 30% of the cover
+    arrangement: one tall slab with satellites to its right, pills and discs bleeding off the top, right and bottom edges, on the near-black ground
+    pattern: soft geometry row — pills and circles (radius-pill, radius-circle), echoing the round seal — with three arched windows cut from the blue slab in the ground colour, the presbytery's church-hall motif
+    scales: windows 40 wide (space-10) with 16 gaps (space-4); disc and pill gaps 16–24 (space-4, space-6); every end half the short side, as radius-pill draws it
+  -->
+  <svg class="art" width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <circle class="red" cx="520" cy="240" r="24"/>
+    <path class="blue" d="M560 -20 H760 V168 A100 100 0 0 1 560 168 Z"/>
+    <path class="ground" d="M584 156 V68 A20 20 0 0 1 624 68 V156 Z"/>
+    <path class="ground" d="M640 156 V68 A20 20 0 0 1 680 68 V156 Z"/>
+    <path class="ground" d="M696 156 V68 A20 20 0 0 1 736 68 V156 Z"/>
+    <circle class="green" cx="856" cy="72" r="64"/>
+    <path class="gold" d="M980 160 H824 A32 32 0 0 0 824 224 H980 Z"/>
+    <path class="green" d="M792 300 V264 A24 24 0 0 1 840 264 V300 Z"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">서울강동노회<br>장로회</h1>
+    <p class="tag">공지 · 일정 · 앨범 · 투표 · 자료실을 크고 또렷하게</p>
+  </div>
+</div>
+</body>
+</html>

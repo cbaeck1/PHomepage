@@ -1,0 +1,11 @@
+<!-- @dsCard group="Actions" height=180 subtitle="임원 모드 띠 · 임원 화면 맨 위" -->
+<div id="root" style="padding:24px;background:var(--surface-100);"></div>
+<script>
+  (function () {
+    var h = React.createElement;
+    var AdminBar = window.Presbytery.AdminBar;
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h(AdminBar, { name: '한상우 장로', role: '서기' })
+    );
+  })();
+</script>

@@ -1,0 +1,228 @@
+<!-- @dsCard group="Pages" page height=940 width=480 subtitle="애경사 · 모바일 390px · 목록 → 소식 자세히 (화면 안에서 스크롤)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var LOGO = '/_blob/da1e228f93d992570fa05eed228b3def';
+    var css = [
+      '.km-stage{display:flex;justify-content:center;padding:var(--space-10) 0;background:var(--surface-300);font-family:var(--font-sans)}',
+      '.km-phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:32px;background:var(--surface-100);color:var(--ink);box-shadow:var(--shadow-dialog)}',
+      '.km-phone{transform:translateZ(0)}',
+      '.km-phone .pb-share__scrim{align-items:flex-end;padding:0}',
+      '.km-phone .pb-share{max-width:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding-bottom:var(--space-8)}',
+      '.km-scroll{position:absolute;inset:0;overflow-y:auto;padding-bottom:96px;box-sizing:border-box}',
+      '.km-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:var(--space-3);min-height:64px;padding:var(--space-2) var(--space-4);background:var(--surface-100);border-bottom:1px solid var(--line)}',
+      '.km-logo{flex:none;width:32px;height:32px;border-radius:var(--radius-circle);object-fit:cover;background:#ffffff}',
+      '.km-name{flex:1;min-width:0;font-size:18px;line-height:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.km-body{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6) var(--space-4)}',
+      '.km-h1{margin:0;font-size:24px;line-height:32px;font-weight:700}',
+      '.km-meta{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.km-chips{display:flex;gap:var(--space-2);margin:0 calc(var(--space-4) * -1);padding:2px var(--space-4);list-style:none;overflow-x:auto;scrollbar-width:none}',
+      '.km-chips li{flex:none}',
+      '.km-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer;white-space:nowrap}',
+      '.km-chip[aria-pressed=true]{background:var(--ink);color:var(--surface-100)}',
+      '.km-chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.km-chipcount{font-weight:400;opacity:.8}',
+      '.km-group{display:flex;flex-direction:column;gap:var(--space-2)}',
+      '.km-h2{margin:0;font-size:18px;line-height:24px;font-weight:700;color:var(--ink-muted)}',
+      '.km-list{margin:0;padding:var(--space-1) 0;list-style:none;border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.km-list li+li{border-top:1px solid var(--line)}',
+      '.km-item{display:flex;flex-direction:column;gap:var(--space-1);width:100%;box-sizing:border-box;padding:var(--space-4);border:0;background:transparent;color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer;border-radius:var(--radius-md)}',
+      '.km-item:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}',
+      '.km-line{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2)}',
+      '.km-title{font-size:18px;line-height:26px;font-weight:700}',
+      '.km-count{font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.km-dtitle{margin:0;font-size:22px;line-height:30px;font-weight:700}',
+      '.km-lead{margin:0;font-size:17px;line-height:28px}',
+      '.km-info{margin:0;padding:var(--space-1) var(--space-4);border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.km-fact{display:flex;flex-direction:column;gap:2px;padding:var(--space-3) 0}',
+      '.km-fact+.km-fact{border-top:1px solid var(--line)}',
+      '.km-fact dt{font-size:15px;line-height:22px;font-weight:700;color:var(--ink-muted)}',
+      '.km-fact dd{margin:0;font-size:17px;line-height:26px}',
+      '.km-link{display:inline-flex;align-items:center;min-height:var(--tap-min);color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}',
+      '.km-pray{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);width:100%;min-height:56px;border:0;border-radius:var(--radius-pill);background:var(--surface-400);color:var(--ink);font:700 17px/22px var(--font-sans);cursor:pointer}',
+      '.km-pray:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.km-pray[aria-pressed=true]{background:var(--brand-tint);box-shadow:inset 0 0 0 2px var(--brand)}',
+      '.km-form{display:flex;flex-direction:column;gap:var(--space-2)}',
+      '.km-label{font-size:17px;line-height:24px;font-weight:700}',
+      '.km-ta{box-sizing:border-box;width:100%;min-height:96px;padding:var(--space-3) var(--space-4);border:0;border-radius:var(--radius-md);background:var(--surface-300);box-shadow:var(--shadow-inset);color:var(--ink);font:17px/26px var(--font-sans);resize:vertical}',
+      '.km-ta::placeholder{color:var(--ink-muted)}',
+      '.km-ta:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.km-msgs{display:flex;flex-direction:column;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.km-msg{display:flex;flex-direction:column;gap:2px;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.km-msg b{font-size:16px;line-height:22px}',
+      '.km-msg p{margin:0;font-size:17px;line-height:26px}',
+      '.km-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:var(--space-1) var(--space-1) var(--space-4);list-style:none;background:var(--surface-200);border-top:1px solid var(--line)}',
+      '.km-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border-radius:var(--radius-md);color:var(--ink-muted);font-size:14px;line-height:18px;font-weight:700;text-decoration:none}',
+      '.km-tab[aria-current=page]{color:var(--ink)}',
+      '.km-tab[aria-current=page] svg{color:var(--brand)}',
+      '.km-dotwrap{position:relative;display:inline-flex}',
+      '.km-badge{position:absolute;top:-6px;right:-10px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:var(--radius-pill);background:var(--success);color:var(--on-brand);font-size:14px;line-height:20px;font-weight:700;text-align:center}'
+    ].join('\n');
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var h = React.createElement;
+    var P = window.Presbytery;
+
+    function Icon(props) {
+      var s = props.size || 24;
+      return h('svg', { width: s, height: s, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, style: { flex: 'none' } },
+        props.d.map(function (d, i) { return h('path', { key: i, d: d }); }));
+    }
+    var I = {
+      home: ['M3 10.5 12 3l9 7.5', 'M5 9v12h14V9', 'M10 21v-6h4v6'],
+      notice: ['M4 10v4h3l6 4V6L7 10H4z', 'M17 9a4 4 0 0 1 0 6', 'M19.5 6.5a8 8 0 0 1 0 11'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+      album: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      vote: ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M8.5 12l2.5 2.5 4.5-5'],
+      files: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
+      back: ['M15 6l-6 6 6 6'],
+      hands: ['M12 21V11', 'M12 11 8 4', 'M12 11l4-7', 'M8 4 5 13l3 4', 'M16 4l3 9-3 4']
+    };
+    var tabs = [
+      { label: '홈', icon: 'home' },
+      { label: '공지', icon: 'notice' },
+      { label: '일정', icon: 'calendar' },
+      { label: '앨범', icon: 'album' },
+      { label: '투표', icon: 'vote', count: 2 },
+      { label: '자료', icon: 'files' }
+    ];
+
+    var CATS = ['전체', '애사', '경사', '기도 요청'];
+    var TONE = { '애사': 'neutral', '경사': 'brand', '기도 요청': 'neutral' };
+    var ACT = {
+      '애사': { label: '조문 글', ph: '유가족께 드릴 위로의 말씀을 적어 주세요.' },
+      '경사': { label: '축하 글', ph: '축하의 말씀을 적어 주세요.' },
+      '기도 요청': { label: '기도 글', ph: '함께 기도하는 마음을 적어 주세요.' }
+    };
+    var NEWS = [
+      { id: 'e1', c: '애사', done: false, t: '은혜교회 박영호 장로 모친 소천', posted: '2026.12.03(목)',
+        lead: '은혜교회 박영호 장로님의 모친 고(故) 김순자 권사님께서 12월 3일(목) 향년 92세로 소천하셨습니다. 유가족에게 주님의 위로가 함께하시기를 기도합니다.',
+        facts: [['빈소', '서울아산병원 장례식장 3호실', true], ['입관', '12.04(금) 오후 2시'], ['발인', '12.05(토) 오전 7시'], ['장지', '경기 용인 천국동산'], ['상주', '박영호 장로(아들)']],
+        msgs: [{ n: '이민재 장로', m: '권사님의 믿음의 삶을 기억합니다. 주님의 위로를 빕니다.' }, { n: '정성훈 장로', m: '빈소에 찾아뵙겠습니다. 힘내십시오.' }] },
+      { id: 'e2', c: '기도 요청', done: false, t: '새빛교회 최동수 장로 수술', posted: '2026.12.02(수)', pray: 37,
+        lead: '최동수 장로님께서 12월 8일(화) 무릎 관절 수술을 받으십니다. 수술이 잘 되고 빨리 회복되시도록 함께 기도해 주십시오.',
+        facts: [['수술', '12.08(화) 오전 9시'], ['병원', '서울성모병원', true], ['병문안', '가족 뜻에 따라 12.15(화) 이후']],
+        msgs: [{ n: '한상우 장로', m: '수술 잘 마치시도록 기도합니다.' }] },
+      { id: 'e3', c: '경사', done: false, t: '소망교회 이민재 장로 장남 결혼', posted: '2026.11.28(토)',
+        lead: '이민재 장로님의 장남 이준호 군과 정하은 양이 결혼합니다. 두 사람의 앞날에 하나님의 은혜가 넘치기를 축복합니다.',
+        facts: [['일시', '12.12(토) 오후 1시'], ['장소', '소망교회 본당', true], ['혼주', '이민재 장로 · 송미경 권사']],
+        msgs: [{ n: '박영호 장로', m: '진심으로 축하드립니다.' }, { n: '김철수 장로', m: '믿음의 가정 이루기를 기도합니다.' }, { n: '오진우 장로', m: '축하합니다!' }] },
+      { id: 'e4', c: '경사', done: false, t: '한빛교회 윤재석 장로 은퇴 감사 예배', posted: '2026.11.25(수)',
+        lead: '33년 동안 한빛교회를 섬기신 윤재석 장로님의 은퇴 감사 예배를 드립니다.',
+        facts: [['일시', '12.20(주일) 오후 3시'], ['장소', '한빛교회 본당', true]],
+        msgs: [] },
+      { id: 'e5', c: '애사', done: true, t: '사랑교회 한기철 장로 소천', posted: '2026.11.21(토)',
+        lead: '사랑교회 한기철 장로님께서 11월 21일(토) 소천하셨습니다. 11월 23일(월) 장례를 마쳤습니다. 함께해 주신 회원께 유가족이 감사의 인사를 전합니다.',
+        facts: [['발인', '11.23(월) 오전 6시 (마침)'], ['장지', '경기 파주 하늘묘원']],
+        msgs: [{ n: '최동수 장로', m: '장로님의 헌신을 기억하겠습니다.' }] },
+      { id: 'e6', c: '기도 요청', done: true, t: '열린교회 오진우 장로 부인 회복', posted: '2026.11.10(화)', pray: 52,
+        lead: '기도해 주신 덕분에 오진우 장로님의 부인 강은정 권사님께서 퇴원하셨습니다. 감사합니다.',
+        facts: [['소식', '11.30(월) 퇴원']],
+        msgs: [] }
+    ];
+
+    function short(e) {
+      var f = e.facts[0];
+      var place = e.facts.filter(function (x) { return x[2]; })[0];
+      return f[0] + ' ' + f[1] + (place && place !== f ? ' · ' + place[1] : '');
+    }
+
+    function ListView(props) {
+      var cat = props.cat;
+      var list = NEWS.filter(function (e) { return cat === '전체' || e.c === cat; });
+      function group(title, items) {
+        if (!items.length) return null;
+        return h('section', { className: 'km-group', 'aria-label': title },
+          h('h2', { className: 'km-h2' }, title),
+          h('ul', { className: 'km-list' },
+            items.map(function (e) {
+              var n = e.msgs.length + (props.added[e.id] || []).length;
+              return h('li', { key: e.id },
+                h('button', { type: 'button', className: 'km-item', onClick: function () { props.open(e.id); } },
+                  h('span', { className: 'km-line' }, h(P.Badge, { tone: TONE[e.c] }, e.c), e.done ? h(P.Badge, { tone: 'neutral' }, '마침') : null),
+                  h('span', { className: 'km-title' }, e.t),
+                  h('span', { className: 'km-meta' }, short(e))));
+            })));
+      }
+      return h('div', { className: 'km-body' },
+        h('div', null,
+          h('h1', { className: 'km-h1' }, '애경사'),
+          h('p', { className: 'km-meta' }, '가족이 동의한 소식만 올립니다.')),
+        h('ul', { className: 'km-chips', 'aria-label': '분류' },
+          CATS.map(function (c) {
+            var n = NEWS.filter(function (e) { return c === '전체' || e.c === c; }).length;
+            return h('li', { key: c },
+              h('button', { type: 'button', className: 'km-chip', 'aria-pressed': cat === c, onClick: function () { props.setCat(c); } },
+                c, h('span', { className: 'km-chipcount' }, n)));
+          })),
+        group('지금 소식', list.filter(function (e) { return !e.done; })),
+        group('지난 소식', list.filter(function (e) { return e.done; })));
+    }
+
+    function DetailView(props) {
+      var e = NEWS.filter(function (x) { return x.id === props.id; })[0];
+      var s = React.useState(''), text = s[0], setText = s[1];
+      var act = ACT[e.c];
+      var msgs = e.msgs.concat(props.added);
+      var prayN = (e.pray || 0) + (props.prayed ? 1 : 0);
+      return h('div', { className: 'km-body' },
+        h('div', { className: 'km-line' },
+          h(P.Badge, { tone: TONE[e.c] }, e.c),
+          e.done ? h(P.Badge, { tone: 'neutral' }, '마침') : null,
+          h('span', { className: 'km-meta' }, e.posted)),
+        h('h1', { className: 'km-dtitle' }, e.t),
+        h('p', { className: 'km-lead' }, e.lead),
+        h('dl', { className: 'km-info' },
+          e.facts.map(function (f) {
+            return h('div', { key: f[0], className: 'km-fact' }, h('dt', null, f[0]),
+              h('dd', null, f[1], f[2] ? h('div', null, h('a', { className: 'km-link', href: '#' }, '지도 보기')) : null));
+          })),
+        h(P.ShareButton, { title: e.t, url: 'https://seoulgd-elders.kr/news/' + e.id, note: '가족이 동의한 소식입니다. 전할 때도 가족의 뜻을 살펴 주십시오.', fullWidth: true }),
+        h('p', { className: 'km-meta' }, e.c === '애사' ? '조문과 위로는 유가족께 직접 전해 주십시오.' : e.c === '기도 요청' ? '이 소식을 위해 함께 기도해 주십시오.' : '축하 인사는 직접 전해 주십시오.'));
+    }
+
+    function Phone() {
+      var s1 = React.useState('전체'), cat = s1[0], setCat = s1[1];
+      var s2 = React.useState(null), openId = s2[0], setOpenId = s2[1];
+      var s3 = React.useState({}), added = s3[0], setAdded = s3[1];
+      var s4 = React.useState({}), prayed = s4[0], setPrayed = s4[1];
+      var ref = React.useRef(null);
+      function open(id) { setOpenId(id); if (ref.current) ref.current.scrollTop = 0; }
+      function back() { setOpenId(null); if (ref.current) ref.current.scrollTop = 0; }
+      return h('div', { className: 'km-phone' },
+        h('div', { className: 'km-scroll', ref: ref },
+          openId
+            ? h('header', { className: 'km-head' },
+                h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.back }), onClick: back }, '애경사'),
+                h('span', { className: 'km-name', style: { textAlign: 'center' } }, '소식'),
+                h('span', { style: { width: 88 } }))
+            : h('header', { className: 'km-head' },
+                h('img', { className: 'km-logo', src: LOGO, alt: '' }),
+                h('span', { className: 'km-name' }, '서울강동노회 장로회'),
+                h(P.Button, { variant: 'outline', icon: h(Icon, { d: I.menu }) }, '메뉴')),
+          openId
+            ? h(DetailView, {
+                key: openId, id: openId, added: added[openId] || [], prayed: !!prayed[openId],
+                togglePray: function () { setPrayed(function (p) { var o = Object.assign({}, p); o[openId] = !o[openId]; return o; }); },
+                add: function (m) { setAdded(function (a) { var o = Object.assign({}, a); o[openId] = (o[openId] || []).concat([{ n: '김철수 장로', m: m }]); return o; }); }
+              })
+            : h(ListView, { cat: cat, setCat: setCat, open: open, added: added, prayed: prayed })),
+        h('nav', { 'aria-label': '주 메뉴' },
+          h('ul', { className: 'km-tabbar' },
+            tabs.map(function (t) {
+              return h('li', { key: t.label },
+                h('a', { className: 'km-tab', href: '#' },
+                  h('span', { className: 'km-dotwrap' },
+                    h(Icon, { d: I[t.icon] }),
+                    t.count ? h('span', { className: 'km-badge', 'aria-label': '진행 중인 투표 ' + t.count + '건' }, t.count) : null),
+                  t.label));
+            }))));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { className: 'km-stage' }, h(Phone)));
+  })();
+</script>

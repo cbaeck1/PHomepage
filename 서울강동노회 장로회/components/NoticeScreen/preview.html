@@ -1,0 +1,283 @@
+<!-- @dsCard group="Pages" page height=1320 width=1280 subtitle="공지사항 · 데스크톱 · 목록 → 글 보기 (글 제목을 눌러 보세요)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var LOGO = '/_blob/da1e228f93d992570fa05eed228b3def';
+    var css = [
+      '.ns{display:flex;min-height:1320px;background:var(--surface-100);color:var(--ink);font-family:var(--font-sans)}',
+      '.ns-side{flex:none;width:var(--sidebar-width);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-6) var(--space-4);background:var(--surface-200)}',
+      '.ns-brand{display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-2);color:var(--ink);text-decoration:none}',
+      '.ns-logo{flex:none;width:40px;height:40px;border-radius:var(--radius-circle);object-fit:cover;background:#ffffff}',
+      '.ns-brandname{font-size:18px;line-height:24px;font-weight:700}',
+      '.ns-nav{display:flex;flex-direction:column;gap:var(--space-1);margin:0;padding:0;list-style:none}',
+      '.ns-navgroup{margin:var(--space-2) 0 0;padding:0 var(--space-3);font-size:14px;line-height:20px;font-weight:700;color:var(--ink-muted)}',
+      '.ns-navlink{display:flex;align-items:center;gap:var(--space-3);min-height:var(--tap-min);padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--ink-muted);font-size:17px;line-height:22px;text-decoration:none}',
+      '.ns-navlink:hover{color:var(--ink);background:var(--surface-300)}',
+      '.ns-navlink:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ns-navlink[aria-current=page]{color:var(--ink);font-weight:700;background:var(--surface-400)}',
+      '.ns-navlink[aria-current=page] svg{color:var(--brand)}',
+      '.ns-navlink .pb-badge{margin-left:auto}',
+      '.ns-me{margin-top:auto;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-2) 0;border-top:1px solid var(--line)}',
+      '.ns-avatar{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-circle);background:var(--surface-400);font-weight:700}',
+      '.ns-main{flex:1;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-10);max-width:calc(var(--content-max) + 80px)}',
+      '.ns-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4)}',
+      '.ns-h1{margin:0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-0.5px}',
+      '.ns-sub{margin:var(--space-1) 0 0;font-size:17px;line-height:26px;color:var(--ink-muted)}',
+      '.ns-meta{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.ns-tools{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}',
+      '.ns-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.ns-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer}',
+      '.ns-chip:hover{background:var(--surface-400)}',
+      '.ns-chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ns-chip[aria-pressed=true]{background:var(--ink);color:var(--surface-100)}',
+      '.ns-chipcount{font-weight:400;opacity:.8}',
+      '.ns-search{display:flex;align-items:center;gap:var(--space-2);width:320px;min-height:var(--tap-min);box-sizing:border-box;padding:0 var(--space-4);border-radius:var(--radius-pill);background:var(--surface-300);box-shadow:var(--shadow-inset);color:var(--ink-muted)}',
+      '.ns-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:400 17px/26px var(--font-sans);outline:none}',
+      '.ns-search input::placeholder{color:var(--ink-muted)}',
+      '.ns-search:focus-within{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ns-panel{border-radius:var(--radius-md);background:var(--surface-200);padding:var(--space-2) var(--space-4)}',
+      '.ns-list{margin:0;padding:0;list-style:none}',
+      '.ns-list li+li{border-top:1px solid var(--line)}',
+      '.ns-row{display:flex;align-items:center;gap:var(--space-4);width:100%;min-height:72px;box-sizing:border-box;padding:var(--space-3) var(--space-3);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer}',
+      '.ns-row:hover{background:var(--surface-400)}',
+      '.ns-row:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ns-row--pinned{background:var(--surface-300)}',
+      '.ns-rowbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}',
+      '.ns-rowtitle{display:flex;align-items:center;gap:var(--space-2);font-size:17px;line-height:26px;font-weight:700}',
+      '.ns-rowtitle--read{font-weight:400}',
+      '.ns-rowtext{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.ns-chev{flex:none;color:var(--ink-muted)}',
+      '.ns-empty{padding:var(--space-10) 0;text-align:center;font-size:17px;color:var(--ink-muted)}',
+      '.ns-pager{display:flex;justify-content:center;align-items:center;gap:var(--space-2)}',
+      '.ns-page{min-width:var(--tap-min);min-height:var(--tap-min);border:0;border-radius:var(--radius-circle);background:transparent;color:var(--ink);font:700 17px/20px var(--font-sans);cursor:pointer}',
+      '.ns-page:hover{background:var(--surface-300)}',
+      '.ns-page[aria-current=page]{background:var(--ink);color:var(--surface-100)}',
+      '.ns-page:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ns-article{display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-10);border-radius:var(--radius-lg);background:var(--surface-200)}',
+      '.ns-arthead{display:flex;flex-direction:column;gap:var(--space-2);padding-bottom:var(--space-6);border-bottom:1px solid var(--line)}',
+      '.ns-arttitle{margin:0;font-size:24px;line-height:34px;font-weight:700}',
+      '.ns-body{display:flex;flex-direction:column;gap:var(--space-4);font-size:17px;line-height:28px;max-width:720px}',
+      '.ns-body p{margin:0}',
+      '.ns-facts{display:grid;grid-template-columns:120px 1fr;margin:0;border-radius:var(--radius-md);background:var(--surface-300);overflow:hidden}',
+      '.ns-facts dt,.ns-facts dd{margin:0;padding:var(--space-3) var(--space-4);font-size:17px;line-height:26px}',
+      '.ns-facts dt{font-weight:700;color:var(--ink-muted)}',
+      '.ns-facts dt:not(:first-of-type),.ns-facts dt:not(:first-of-type)+dd{border-top:1px solid var(--line)}',
+      '.ns-files{display:flex;flex-direction:column;gap:var(--space-2)}',
+      '.ns-file{display:flex;align-items:center;gap:var(--space-3);min-height:64px;padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-radius:var(--radius-md);background:var(--surface-300)}',
+      '.ns-ext{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:28px;padding:0 var(--space-2);box-sizing:border-box;border-radius:var(--radius-xs);background:var(--surface-400);font-size:14px;font-weight:700;letter-spacing:.5px}',
+      '.ns-filename{flex:1;min-width:0;font-size:17px;line-height:24px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.ns-artnav{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}',
+      '.ns-artlink{display:flex;flex-direction:column;gap:2px;min-height:72px;box-sizing:border-box;padding:var(--space-3) var(--space-4);border:0;border-radius:var(--radius-md);background:var(--surface-200);color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer}',
+      '.ns-artlink:hover{background:var(--surface-400)}',
+      '.ns-artlink:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.ns-artlink:disabled{cursor:default;opacity:.5}',
+      '.ns-artlink--next{text-align:right;align-items:flex-end}',
+      '.ns-artlinktitle{font-size:17px;line-height:26px;font-weight:700}',
+      '.ns-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
+    ].join('\n');
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var h = React.createElement;
+    var P = window.Presbytery;
+
+    function Icon(props) {
+      return h('svg', { width: props.size || 24, height: props.size || 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, className: props.className, style: { flex: 'none' } },
+        props.d.map(function (d, i) { return h('path', { key: i, d: d }); }));
+    }
+    var I = {
+      home: ['M3 10.5 12 3l9 7.5', 'M5 9v12h14V9', 'M10 21v-6h4v6'],
+      notice: ['M4 10v4h3l6 4V6L7 10H4z', 'M17 9a4 4 0 0 1 0 6', 'M19.5 6.5a8 8 0 0 1 0 11'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+      album: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      vote: ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M8.5 12l2.5 2.5 4.5-5'],
+      files: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      search: ['M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z', 'M20 20l-4-4'],
+      download: ['M12 4v11', 'M7 10l5 5 5-5', 'M5 20h14'],
+      members: ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M2 21v-1a6 6 0 0 1 12 0v1', 'M16 3.5a4 4 0 0 1 0 7', 'M22 21v-1a6 6 0 0 0-4-5.6'],
+      letter: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 'M3 7l9 6 9-6'],
+      info: ['M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z', 'M12 11v5', 'M12 7.5v.5'],
+      chat: ['M4 5h16v11H9l-5 4z'],
+      flag: ['M5 21V4', 'M5 4h11l-2 4 2 4H5'],
+      chevron: ['M9 6l6 6-6 6'],
+      back: ['M15 6l-6 6 6 6'],
+      clip: ['M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7']
+    };
+
+    var nav = [
+      { label: '홈', icon: 'home' },
+      { label: '공지사항', icon: 'notice', current: true },
+      { label: '일정', icon: 'calendar' },
+      { label: '앨범', icon: 'album' },
+      { label: '투표', icon: 'vote', badge: h(P.Badge, { tone: 'success' }, '진행 2') },
+      { label: '자료실', icon: 'files' },
+      { label: '애경사', icon: 'letter' },
+      { label: '회원', icon: 'members' }
+    ];
+    var navMore = [
+      { label: '장로회 소개', icon: 'info' },
+      { label: '자유게시판', icon: 'chat' },
+      { label: '산하 단체', icon: 'flag' }
+    ];
+
+    var CATS = ['전체', '공지 알림', '임원회', '시찰회', '부서·위원회'];
+    var NOTICES = [
+      { id: 1, pinned: true, cat: '공지 알림', t: '제2026-041호 제119회 정기노회 소집 통지', by: '서기', d: '2026.12.04(금)', v: 87, f: 2, read: false },
+      { id: 2, pinned: true, cat: '공지 알림', t: '2027년 회비 납부 안내', by: '회계', d: '2026.11.30(월)', v: 142, f: 1, read: true },
+      { id: 3, cat: '임원회', t: '12월 임원회 안건 안내', by: '서기', d: '2026.12.03(목)', v: 54, f: 1, read: false },
+      { id: 4, cat: '공지 알림', t: '성탄 연합 찬양예배 참가 안내', by: '총무', d: '2026.12.01(화)', v: 96, f: 0, read: false },
+      { id: 5, cat: '시찰회', t: '잠실 남시찰회 12월 모임 안내', by: '잠실 남시찰', d: '2026.11.29(주일)', v: 38, f: 0, read: true },
+      { id: 6, cat: '공지 알림', t: '2026년 회비 납부 현황', by: '회계', d: '2026.11.28(토)', v: 120, f: 1, read: true },
+      { id: 7, cat: '부서·위원회', t: '장로 수련회 준비위원회 1차 회의 결과', by: '수련회 준비위원회', d: '2026.11.27(금)', v: 41, f: 1, read: true },
+      { id: 8, cat: '공지 알림', t: '홈페이지 사용 안내(처음 오신 분께)', by: '관리자', d: '2026.11.20(금)', v: 210, f: 0, read: true },
+      { id: 9, cat: '임원회', t: '11월 임원회 회의 결과', by: '서기', d: '2026.11.13(금)', v: 77, f: 1, read: true },
+      { id: 10, cat: '시찰회', t: '분당 북시찰회 성탄 나눔 행사', by: '분당 북시찰', d: '2026.11.10(화)', v: 33, f: 0, read: true }
+    ];
+
+    function metaLine(n) {
+      return [n.cat, n.by, n.d, '조회 ' + n.v].concat(n.f ? ['첨부 ' + n.f] : []).join(' · ');
+    }
+
+    function Sidebar() {
+      return h('nav', { className: 'ns-side', 'aria-label': '주 메뉴' },
+        h('a', { className: 'ns-brand', href: '#' },
+          h('img', { className: 'ns-logo', src: LOGO, alt: '' }),
+          h('span', { className: 'ns-brandname' }, '서울강동노회', h('br'), '장로회')),
+        h('ul', { className: 'ns-nav' },
+          nav.map(function (n) {
+            return h('li', { key: n.label },
+              h('a', { className: 'ns-navlink', href: '#', 'aria-current': n.current ? 'page' : undefined },
+                h(Icon, { d: I[n.icon] }), n.label, n.badge || null));
+          })),
+        h('div', null,
+          h('p', { className: 'ns-navgroup' }, '더 보기'),
+          h('ul', { className: 'ns-nav' },
+            navMore.map(function (n) {
+              return h('li', { key: n.label },
+                h('a', { className: 'ns-navlink', href: '#' }, h(Icon, { d: I[n.icon] }), n.label));
+            }))),
+        h('div', { className: 'ns-me' },
+          h('div', { style: { flex: 1, minWidth: 0 } },
+            h('div', { style: { fontWeight: 700 } }, '누구나 볼 수 있습니다'),
+            h('div', { className: 'ns-meta' }, '글은 임원이 올리고, 사진은 누구나 올립니다.'))));
+    }
+
+    function List(props) {
+      var cat = props.cat, setCat = props.setCat, q = props.q, setQ = props.setQ, open = props.open, readIds = props.readIds;
+      var rows = NOTICES.filter(function (n) {
+        return (cat === '전체' || n.cat === cat) && (!q || n.t.indexOf(q) !== -1);
+      });
+      var pinned = rows.filter(function (n) { return n.pinned; });
+      var rest = rows.filter(function (n) { return !n.pinned; });
+      function Row(n) {
+        var read = n.read || readIds[n.id];
+        return h('li', { key: n.id },
+          h('button', { type: 'button', className: 'ns-row' + (n.pinned ? ' ns-row--pinned' : ''), onClick: function () { open(n.id); } },
+            h('span', { className: 'ns-rowbody' },
+              h('span', { className: 'ns-rowtitle' + (read ? ' ns-rowtitle--read' : '') },
+                n.pinned ? h(P.Badge, { tone: 'warning' }, '중요') : null,
+                h('span', { className: 'ns-rowtext' }, n.t),
+                read ? null : h('span', { className: 'ns-sr' }, '(읽지 않음)')),
+              h('span', { className: 'ns-meta' }, metaLine(n))),
+            h(Icon, { d: I.chevron, className: 'ns-chev' })));
+      }
+      return h(React.Fragment, null,
+        h('div', { className: 'ns-head' },
+          h('div', null,
+            h('h1', { className: 'ns-h1' }, '공지사항'),
+            h('p', { className: 'ns-sub' }, '장로회와 임원회, 시찰회, 부서에서 회원께 알리는 소식입니다.'))),
+        h('div', { className: 'ns-tools' },
+          h('ul', { className: 'ns-chips', 'aria-label': '분류' },
+            CATS.map(function (c) {
+              var count = c === '전체' ? NOTICES.length : NOTICES.filter(function (n) { return n.cat === c; }).length;
+              return h('li', { key: c },
+                h('button', { type: 'button', className: 'ns-chip', 'aria-pressed': cat === c, onClick: function () { setCat(c); } },
+                  c, h('span', { className: 'ns-chipcount' }, count)));
+            })),
+          h('label', { className: 'ns-search' },
+            h(Icon, { d: I.search }),
+            h('span', { className: 'ns-sr' }, '공지 검색'),
+            h('input', { type: 'search', placeholder: '제목으로 찾기', value: q, onChange: function (e) { setQ(e.target.value); } }))),
+        h('div', { className: 'ns-panel' },
+          rows.length === 0
+            ? h('p', { className: 'ns-empty' }, '‘' + q + '’이(가) 들어간 공지가 없습니다. 다른 낱말로 찾아 주십시오.')
+            : h('ul', { className: 'ns-list' }, pinned.map(Row), rest.map(Row))),
+        h('nav', { className: 'ns-pager', 'aria-label': '쪽 이동' },
+          h(P.Button, { variant: 'outline', disabled: true }, '이전'),
+          [1, 2, 3, 4].map(function (p) {
+            return h('button', { key: p, type: 'button', className: 'ns-page', 'aria-current': p === 1 ? 'page' : undefined, 'aria-label': p + '쪽' }, p);
+          }),
+          h(P.Button, { variant: 'outline' }, '다음')));
+    }
+
+    function Detail(props) {
+      var idx = NOTICES.findIndex(function (n) { return n.id === props.id; });
+      var n = NOTICES[idx];
+      var prev = NOTICES[idx + 1], next = NOTICES[idx - 1];
+      var isMain = n.id === 1;
+      var files = isMain
+        ? [{ ext: 'HWP', name: '제119회 정기노회 소집 통지.hwp', size: '88KB' }, { ext: 'PDF', name: '제119회 정기노회 회의 자료.pdf', size: '2.4MB' }]
+        : (n.f ? [{ ext: 'HWP', name: n.t + '.hwp', size: '64KB' }] : []);
+      return h(React.Fragment, null,
+        h('div', { style: { display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' } }, h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.back }), onClick: props.back }, '목록으로'), h(P.ShareButton, { title: n.t, url: 'https://seoulgd-elders.kr/notice/' + n.id })),
+        h('article', { className: 'ns-article' },
+          h('header', { className: 'ns-arthead' },
+            h('div', { style: { display: 'flex', gap: 8 } },
+              n.pinned ? h(P.Badge, { tone: 'warning' }, '중요') : null,
+              h(P.Badge, { tone: 'neutral' }, n.cat)),
+            h('h1', { className: 'ns-arttitle' }, n.t),
+            h('p', { className: 'ns-meta' }, n.by + ' · ' + n.d + ' · 조회 ' + (n.v + 1))),
+          isMain
+            ? h('div', { className: 'ns-body' },
+                h('p', null, '주님의 은혜와 평강이 회원 여러분께 함께하시기를 빕니다.'),
+                h('p', null, '서울강동노회 장로회 회칙에 따라 제119회 정기노회를 아래와 같이 소집하오니 빠짐없이 참석하여 주십시오.'),
+                h('dl', { className: 'ns-facts' },
+                  h('dt', null, '일시'), h('dd', null, '2027년 4월 13일(화) 오전 10시'),
+                  h('dt', null, '장소'), h('dd', null, '노회관 대예배실'),
+                  h('dt', null, '안건'), h('dd', null, '회원 이명·전입 보고, 2026년 결산과 2027년 예산, 임원 선출'),
+                  h('dt', null, '제출'), h('dd', null, '총대 명단 · 2027년 3월 31일(수)까지 서기에게')),
+                h('p', null, '회의 자료는 아래 첨부 파일로 미리 살펴 주십시오. 문의는 서기에게 하시면 됩니다.'))
+            : h('div', { className: 'ns-body' },
+                h('p', null, '자세한 내용은 아래 첨부 파일을 참고하여 주십시오.'),
+                h('p', null, '문의는 ' + n.by + '에게 하시면 됩니다.')),
+          files.length
+            ? h('section', { className: 'ns-files', 'aria-label': '첨부 파일' },
+                h('h2', { style: { margin: 0, fontSize: 20, lineHeight: '28px' } }, '첨부 파일 ' + files.length + '개'),
+                files.map(function (f) {
+                  return h('div', { key: f.name, className: 'ns-file' },
+                    h('span', { className: 'ns-ext' }, f.ext),
+                    h('span', { className: 'ns-filename' }, f.name),
+                    h('span', { className: 'ns-meta' }, f.size),
+                    h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.download }) }, '내려받기'));
+                }))
+            : null),
+        h('nav', { className: 'ns-artnav', 'aria-label': '이전 글과 다음 글' },
+          h('button', { type: 'button', className: 'ns-artlink', disabled: !prev, onClick: function () { if (prev) props.open(prev.id); } },
+            h('span', { className: 'ns-meta' }, '이전 글'),
+            h('span', { className: 'ns-artlinktitle' }, prev ? prev.t : '없음')),
+          h('button', { type: 'button', className: 'ns-artlink ns-artlink--next', disabled: !next, onClick: function () { if (next) props.open(next.id); } },
+            h('span', { className: 'ns-meta' }, '다음 글'),
+            h('span', { className: 'ns-artlinktitle' }, next ? next.t : '없음'))));
+    }
+
+    function App() {
+      var s1 = React.useState('전체'), cat = s1[0], setCat = s1[1];
+      var s2 = React.useState(''), q = s2[0], setQ = s2[1];
+      var s3 = React.useState(null), openId = s3[0], setOpenId = s3[1];
+      var s4 = React.useState({}), readIds = s4[0], setReadIds = s4[1];
+      function open(id) {
+        setOpenId(id);
+        setReadIds(function (r) { var o = Object.assign({}, r); o[id] = true; return o; });
+      }
+      return h('div', { className: 'ns' },
+        h(Sidebar),
+        h('main', { className: 'ns-main' },
+          openId === null
+            ? h(List, { cat: cat, setCat: setCat, q: q, setQ: setQ, open: open, readIds: readIds })
+            : h(Detail, { id: openId, open: open, back: function () { setOpenId(null); } })));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+  })();
+</script>

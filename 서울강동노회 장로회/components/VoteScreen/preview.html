@@ -1,0 +1,235 @@
+<!-- @dsCard group="Pages" page height=1180 width=1280 subtitle="투표 · 데스크톱 · 이름 적고 투표 → 결과에서 찬성/반대/기권을 누르면 이름 (직접 해 보세요)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var LOGO = '/_blob/da1e228f93d992570fa05eed228b3def';
+    var css = [
+      '.vs{display:flex;min-height:1180px;background:var(--surface-100);color:var(--ink);font-family:var(--font-sans)}',
+      '.vs-side{flex:none;width:var(--sidebar-width);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-6) var(--space-4);background:var(--surface-200)}',
+      '.vs-brand{display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-2);color:var(--ink);text-decoration:none}',
+      '.vs-logo{flex:none;width:40px;height:40px;border-radius:var(--radius-circle);object-fit:cover;background:#ffffff}',
+      '.vs-brandname{font-size:18px;line-height:24px;font-weight:700}',
+      '.vs-nav{display:flex;flex-direction:column;gap:var(--space-1);margin:0;padding:0;list-style:none}',
+      '.vs-navgroup{margin:var(--space-2) 0 0;padding:0 var(--space-3);font-size:14px;line-height:20px;font-weight:700;color:var(--ink-muted)}',
+      '.vs-navlink{display:flex;align-items:center;gap:var(--space-3);min-height:var(--tap-min);padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--ink-muted);font-size:17px;line-height:22px;text-decoration:none}',
+      '.vs-navlink:hover{color:var(--ink);background:var(--surface-300)}',
+      '.vs-navlink:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.vs-navlink[aria-current=page]{color:var(--ink);font-weight:700;background:var(--surface-400)}',
+      '.vs-navlink[aria-current=page] svg{color:var(--brand)}',
+      '.vs-navlink .pb-badge{margin-left:auto}',
+      '.vs-me{margin-top:auto;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-2) 0;border-top:1px solid var(--line)}',
+      '.vs-avatar{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-circle);background:var(--surface-400);font-weight:700}',
+      '.vs-main{flex:1;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-10)}',
+      '.vs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4)}',
+      '.vs-h1{margin:0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-0.5px}',
+      '.vs-sub{margin:var(--space-1) 0 0;font-size:17px;line-height:26px;color:var(--ink-muted)}',
+      '.vs-meta{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.vs-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.vs-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer}',
+      '.vs-chip:hover{background:var(--surface-400)}',
+      '.vs-chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.vs-chip[aria-pressed=true]{background:var(--ink);color:var(--surface-100)}',
+      '.vs-chipcount{font-weight:400;opacity:.8}',
+      '.vs-cols{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:var(--space-6);align-items:start}',
+      '.vs-list{display:flex;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none}',
+      '.vs-item{display:flex;flex-direction:column;gap:var(--space-2);width:100%;box-sizing:border-box;padding:var(--space-4) var(--space-6);border:0;border-radius:var(--radius-md);background:var(--surface-200);color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer;transition:background-color .15s,box-shadow .15s}',
+      '.vs-item:hover{background:var(--surface-400);box-shadow:var(--shadow-card)}',
+      '.vs-item[aria-current=true]{box-shadow:inset 0 0 0 2px var(--brand)}',
+      '.vs-item:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.vs-badges{display:flex;flex-wrap:wrap;gap:var(--space-2)}',
+      '.vs-title{font-size:20px;line-height:28px;font-weight:700}',
+      '.vs-track{height:8px;border-radius:var(--radius-pill);background:var(--surface-400);overflow:hidden}',
+      '.vs-bar{height:100%;border-radius:var(--radius-pill);background:var(--brand)}',
+      '.vs-mine{font-size:15px;line-height:22px;font-weight:700;color:var(--success)}',
+      '.vs-todo{font-size:15px;line-height:22px;font-weight:700;color:var(--warning)}',
+      '.vs-detail{position:sticky;top:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4)}',
+      '.vs-detail .pb-vote{max-width:none}',
+      '.vs-info{margin:0;padding:var(--space-2) var(--space-6);border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.vs-fact{display:grid;grid-template-columns:88px 1fr;gap:var(--space-2);padding:var(--space-3) 0}',
+      '.vs-fact+.vs-fact{border-top:1px solid var(--line)}',
+      '.vs-fact dt{font-size:15px;line-height:26px;font-weight:700;color:var(--ink-muted)}',
+      '.vs-fact dd{margin:0;display:flex;flex-direction:column;gap:var(--space-1);font-size:17px;line-height:26px}',
+      '.vs-empty{padding:var(--space-10);border-radius:var(--radius-md);background:var(--surface-200);text-align:center;font-size:17px;color:var(--ink-muted)}'
+    ].join('\n');
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var h = React.createElement;
+    var P = window.Presbytery;
+
+    function Icon(props) {
+      return h('svg', { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, style: { flex: 'none' } },
+        props.d.map(function (d, i) { return h('path', { key: i, d: d }); }));
+    }
+    var I = {
+      home: ['M3 10.5 12 3l9 7.5', 'M5 9v12h14V9', 'M10 21v-6h4v6'],
+      notice: ['M4 10v4h3l6 4V6L7 10H4z', 'M17 9a4 4 0 0 1 0 6', 'M19.5 6.5a8 8 0 0 1 0 11'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+      album: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      vote: ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M8.5 12l2.5 2.5 4.5-5'],
+      files: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      members: ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M2 21v-1a6 6 0 0 1 12 0v1', 'M16 3.5a4 4 0 0 1 0 7', 'M22 21v-1a6 6 0 0 0-4-5.6'],
+      letter: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 'M3 7l9 6 9-6'],
+      info: ['M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z', 'M12 11v5', 'M12 7.5v.5'],
+      chat: ['M4 5h16v11H9l-5 4z'],
+      flag: ['M5 21V4', 'M5 4h11l-2 4 2 4H5'],
+      plus: ['M12 5v14', 'M5 12h14']
+    };
+
+    var nav = [
+      { label: '홈', icon: 'home' },
+      { label: '공지사항', icon: 'notice' },
+      { label: '일정', icon: 'calendar' },
+      { label: '앨범', icon: 'album' },
+      { label: '투표', icon: 'vote', current: true },
+      { label: '자료실', icon: 'files' },
+      { label: '애경사', icon: 'letter' },
+      { label: '회원', icon: 'members' }
+    ];
+    var navMore = [
+      { label: '장로회 소개', icon: 'info' },
+      { label: '자유게시판', icon: 'chat' },
+      { label: '산하 단체', icon: 'flag' }
+    ];
+
+    var MEMBERS = 214;
+    var VOTES = [
+      { id: 'v1', status: 'open', t: '2027년 봄 노회 수련회 장소', from: '2026.11.30(월)', to: '2026.12.10(목) 오후 6시', who: '전체 회원', reveal: '투표하면 바로 볼 수 있습니다.', ask: '총무',
+        desc: '2027년 4월 수련회 장소를 정합니다. 세 곳 모두 버스로 2시간 안쪽입니다.',
+        options: [{ id: 'a', label: '강원 평창 수련원', votes: 41 }, { id: 'b', label: '충남 아산 연수원', votes: 58 }, { id: 'c', label: '경기 가평 기도원', votes: 23 }] },
+      { id: 'v2', status: 'open', t: '장로회 회칙 개정안(제5조 임원 임기) 찬반', from: '2026.12.01(화)', to: '2026.12.18(금) 오후 6시', who: '전체 회원', reveal: '투표하면 바로 볼 수 있습니다.', ask: '서기',
+        desc: '임원 임기를 1년에서 2년으로 바꾸는 안입니다. 개정 전문은 자료실 > 회의록에 있습니다.',
+        options: [{ id: 'yes', label: '찬성', votes: 88 }, { id: 'no', label: '반대', votes: 12 }, { id: 'abs', label: '기권', votes: 6 }] },
+      { id: 'v3', status: 'upcoming', t: '2027년 상반기 봉사 지역 선정', from: '2026.12.21(월)', to: '2027.01.08(금) 오후 6시', who: '전체 회원', reveal: '투표하면 바로 볼 수 있습니다.', ask: '총무',
+        desc: '상반기 연합 봉사를 갈 지역을 고릅니다. 투표는 12월 21일(월)에 시작합니다.',
+        options: [{ id: 'a', label: '성남 지역 무료 급식소', votes: 0 }, { id: 'b', label: '강동 지역 독거 어르신 댁', votes: 0 }, { id: 'c', label: '농촌 교회 일손 돕기', votes: 0 }] },
+      { id: 'v4', status: 'closed', t: '노회 홈페이지 개편안 승인', from: '2026.11.09(월)', to: '2026.11.20(금) 오후 6시', who: '전체 회원', reveal: '공개되었습니다.', ask: '서기', mine: 'yes',
+        desc: '찬성 다수로 승인되었습니다.',
+        options: [{ id: 'yes', label: '찬성', votes: 142 }, { id: 'no', label: '반대', votes: 18 }, { id: 'abs', label: '기권', votes: 9 }] },
+      { id: 'v5', status: 'closed', t: '2026년 장로 부부 송년 모임 날짜', from: '2026.11.02(월)', to: '2026.11.10(화) 오후 6시', who: '전체 회원', reveal: '공개되었습니다.', ask: '총무',
+        desc: '12월 19일(토)로 정해졌습니다.',
+        options: [{ id: 'a', label: '12월 19일(토)', votes: 45 }, { id: 'b', label: '12월 12일(토)', votes: 31 }] }
+    ];
+    /* 예시 이름(가상) — 선택지별 투표자 */
+    var SUR = ['김', '이', '박', '최', '정', '강', '조', '윤', '장', '임', '한', '오', '서', '신', '권', '황', '안', '송', '류', '홍'];
+    var GIV = ['정호', '영수', '성민', '재훈', '상철', '동욱', '명수', '병철', '종근', '광수', '용기', '석진', '형준', '태식', '기선', '현우', '승호', '진만', '덕수', '희철', '문식', '창호', '경택', '인규'];
+    function names(seed, n) {
+      var out = [], seen = {}, k = seed * 7 + 3;
+      while (out.length < n) {
+        k = (k * 31 + 17) % 9973;
+        var nm = SUR[k % SUR.length] + GIV[(k >> 3) % GIV.length];
+        if (seen[nm]) { nm = nm + ' (' + ['강동', '성내', '천호', '명일', '암사', '길동'][k % 6] + '교회)'; }
+        if (seen[nm]) continue;
+        seen[nm] = 1; out.push(nm);
+      }
+      return out.sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+    }
+    VOTES.forEach(function (v, vi) {
+      v.options.forEach(function (o, oi) { o.voters = names(vi * 10 + oi + 1, o.votes); });
+    });
+    var LABEL = { open: '진행 중', upcoming: '예정', closed: '마감' };
+    var TONE = { open: 'success', upcoming: 'brand', closed: 'danger' };
+
+    function total(v, extra) {
+      return v.options.reduce(function (s, o) { return s + o.votes; }, 0) + (extra ? 1 : 0);
+    }
+
+    function Sidebar(props) {
+      return h('nav', { className: 'vs-side', 'aria-label': '주 메뉴' },
+        h('a', { className: 'vs-brand', href: '#' },
+          h('img', { className: 'vs-logo', src: LOGO, alt: '' }),
+          h('span', { className: 'vs-brandname' }, '서울강동노회', h('br'), '장로회')),
+        h('ul', { className: 'vs-nav' },
+          nav.map(function (n) {
+            return h('li', { key: n.label },
+              h('a', { className: 'vs-navlink', href: '#', 'aria-current': n.current ? 'page' : undefined },
+                h(Icon, { d: I[n.icon] }), n.label,
+                n.label === '투표' && props.todo ? h(P.Badge, { tone: 'success' }, '진행 ' + props.todo) : null));
+          })),
+        h('div', null,
+          h('p', { className: 'vs-navgroup' }, '더 보기'),
+          h('ul', { className: 'vs-nav' },
+            navMore.map(function (n) {
+              return h('li', { key: n.label },
+                h('a', { className: 'vs-navlink', href: '#' }, h(Icon, { d: I[n.icon] }), n.label));
+            }))),
+        h('div', { className: 'vs-me' },
+          h('div', { style: { flex: 1, minWidth: 0 } },
+            h('div', { style: { fontWeight: 700 } }, '누구나 볼 수 있습니다'),
+            h('div', { className: 'vs-meta' }, '글은 임원이 올리고, 사진은 누구나 올립니다.'))));
+    }
+
+    function App() {
+      var s1 = React.useState('open'), tab = s1[0], setTab = s1[1];
+      var s2 = React.useState('v2'), sel = s2[0], setSel = s2[1];
+      var s3 = React.useState({}), mine = s3[0], setMine = s3[1];
+      function myChoice(v) { return mine[v.id] || v.mine; }
+      var todo = VOTES.filter(function (v) { return v.status === 'open'; }).length;
+      var list = VOTES.filter(function (v) { return v.status === tab; });
+      var cur = VOTES.filter(function (v) { return v.id === sel; })[0];
+      var curVoted = !!mine[cur.id];
+      var turnout = total(cur, curVoted);
+      var pct = Math.round(turnout / MEMBERS * 100);
+
+      return h('div', { className: 'vs' },
+        h(Sidebar, { todo: todo }),
+        h('main', { className: 'vs-main' },
+          h('div', { className: 'vs-head' },
+            h('div', null,
+              h('h1', { className: 'vs-h1' }, '투표'),
+              h('p', { className: 'vs-sub' }, '회원의 뜻을 묻는 투표입니다. 이름을 적고 투표합니다. 결과에서 선택지를 누르면 이름이 보입니다.'))),
+          h('ul', { className: 'vs-chips', 'aria-label': '투표 상태' },
+            ['open', 'upcoming', 'closed'].map(function (k) {
+              var n = VOTES.filter(function (v) { return v.status === k; }).length;
+              return h('li', { key: k },
+                h('button', { type: 'button', className: 'vs-chip', 'aria-pressed': tab === k, onClick: function () {
+                  setTab(k);
+                  var first = VOTES.filter(function (v) { return v.status === k; })[0];
+                  if (first) setSel(first.id);
+                } }, LABEL[k], h('span', { className: 'vs-chipcount' }, n)));
+            })),
+          h('div', { className: 'vs-cols' },
+            list.length
+              ? h('ul', { className: 'vs-list' },
+                  list.map(function (v) {
+                    var voted = !!mine[v.id];
+                    var t = total(v, voted);
+                    var p = Math.round(t / MEMBERS * 100);
+                    var choice = myChoice(v);
+                    return h('li', { key: v.id },
+                      h('button', { type: 'button', className: 'vs-item', 'aria-current': sel === v.id ? 'true' : undefined, onClick: function () { setSel(v.id); } },
+                        h('span', { className: 'vs-badges' },
+                          h(P.Badge, { tone: TONE[v.status] }, LABEL[v.status])),
+                        h('span', { className: 'vs-title' }, v.t),
+                        h('span', { className: 'vs-meta' },
+                          v.status === 'upcoming' ? '시작 ' + v.from + ' · 마감 ' + v.to : '마감 ' + v.to + ' · ' + t + '명 참여'),
+                        v.status !== 'upcoming' ? h('span', { className: 'vs-track', 'aria-hidden': true }, h('span', { className: 'vs-bar', style: { width: p + '%', display: 'block' } })) : null));
+                  }))
+              : h('p', { className: 'vs-empty' }, '이 상태의 투표가 없습니다.'),
+            h('div', { className: 'vs-detail' },
+              h(P.VoteCard, {
+                key: cur.id,
+                status: cur.status,
+                title: cur.t,
+                deadline: cur.status === 'upcoming' ? cur.from : cur.to,
+                description: cur.desc,
+                options: cur.options,
+                onVote: function (oid) { setMine(function (m) { var o = Object.assign({}, m); o[cur.id] = oid; return o; }); }
+              }),
+              h('dl', { className: 'vs-info' },
+                h('div', { className: 'vs-fact' }, h('dt', null, '기간'), h('dd', null, cur.from + ' ~ ' + cur.to)),
+                h('div', { className: 'vs-fact' }, h('dt', null, '대상'), h('dd', null, cur.who + ' ' + MEMBERS + '명')),
+                cur.status !== 'upcoming'
+                  ? h('div', { className: 'vs-fact' }, h('dt', null, '참여'),
+                      h('dd', null, turnout + '명 참여 (' + pct + '%)',
+                        h('span', { className: 'vs-track', 'aria-hidden': true }, h('span', { className: 'vs-bar', style: { width: pct + '%', display: 'block' } }))))
+                  : null,
+                h('div', { className: 'vs-fact' }, h('dt', null, '결과 공개'), h('dd', null, cur.reveal)),
+                h('div', { className: 'vs-fact' }, h('dt', null, '방식'), h('dd', null, '이름을 적고 투표합니다. 결과에서 선택지를 누르면 고른 분의 이름이 보입니다.')),
+                h('div', { className: 'vs-fact' }, h('dt', null, '문의'), h('dd', null, cur.ask)))))));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+  })();
+</script>

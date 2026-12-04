@@ -1,0 +1,328 @@
+<!-- @dsCard group="Pages" page height=940 width=480 subtitle="임원 화면 · 일정 · 모바일 390px · 목록 / 달력 / 참가 안내 (화면 안에서 스크롤)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var LOGO = '/_blob/da1e228f93d992570fa05eed228b3def';
+    var css = [
+      '.sm-stage{display:flex;justify-content:center;padding:var(--space-10) 0;background:var(--surface-300);font-family:var(--font-sans)}',
+      '.sm-phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:32px;background:var(--surface-100);color:var(--ink);box-shadow:var(--shadow-dialog)}',
+      '.sm-phone{transform:translateZ(0)}',
+      '.sm-phone .pb-share__scrim{align-items:flex-end;padding:0}',
+      '.sm-phone .pb-share{max-width:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding-bottom:var(--space-8)}',
+      '.sm-scroll{position:absolute;inset:0;overflow-y:auto;padding-bottom:96px;box-sizing:border-box}',
+      '.sm-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:var(--space-3);min-height:64px;padding:var(--space-2) var(--space-4);background:var(--surface-100);border-bottom:1px solid var(--line)}',
+      '.sm-logo{flex:none;width:32px;height:32px;border-radius:var(--radius-circle);object-fit:cover;background:#ffffff}',
+      '.sm-name{flex:1;min-width:0;font-size:18px;line-height:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.sm-body{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6) var(--space-4)}',
+      '.sm-h1{margin:0;font-size:24px;line-height:32px;font-weight:700}',
+      '.sm-meta{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.sm-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.sm-chip{width:100%;min-height:var(--tap-min);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer}',
+      '.sm-chip[aria-pressed=true]{background:var(--ink);color:var(--surface-100)}',
+      '.sm-chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.sm-month{margin:var(--space-2) 0 0;font-size:20px;line-height:28px;font-weight:700}',
+      '.sm-panel{border-radius:var(--radius-md);background:var(--surface-200);padding:0 var(--space-3)}',
+      '.sm-list{margin:0;padding:0;list-style:none}',
+      '.sm-list li+li{border-top:1px solid var(--line)}',
+      '.sm-row{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:80px;box-sizing:border-box;padding:var(--space-3) 0;border:0;background:transparent;color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer}',
+      '.sm-row:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.sm-row--past{color:var(--ink-muted)}',
+      '.sm-day{flex:none;width:56px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--radius-circle)}',
+      '.sm-day--today{background:var(--brand);color:var(--on-brand)}',
+      '.sm-daynum{font-size:17px;line-height:20px;font-weight:700}',
+      '.sm-daywk{font-size:14px;line-height:18px;font-weight:700}',
+      '.sm-day:not(.sm-day--today) .sm-daywk{color:var(--ink-muted)}',
+      '.sm-rowbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}',
+      '.sm-rowtitle{font-size:17px;line-height:26px;font-weight:700}',
+      '.sm-cal{border-radius:var(--radius-md);background:var(--surface-200);padding:var(--space-3)}',
+      '.sm-calhead{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-2)}',
+      '.sm-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}',
+      '.sm-wk{padding:var(--space-1) 0;text-align:center;font-size:14px;font-weight:700;color:var(--ink-muted)}',
+      '.sm-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--tap-min);border:0;border-radius:var(--radius-circle);background:transparent;color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer}',
+      '.sm-cell:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}',
+      '.sm-cell[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--brand)}',
+      '.sm-cell--today{background:var(--brand);color:var(--on-brand)}',
+      '.sm-cell--blank{cursor:default}',
+      '.sm-dot{width:6px;height:6px;border-radius:var(--radius-circle);background:var(--brand)}',
+      '.sm-cell--today .sm-dot{background:var(--on-brand)}',
+      '.sm-arthead{display:flex;flex-direction:column;gap:var(--space-2)}',
+      '.sm-dtitle{margin:0;font-size:22px;line-height:30px;font-weight:700}',
+      '.sm-facts{margin:0;border-radius:var(--radius-md);background:var(--surface-200);padding:var(--space-1) var(--space-4)}',
+      '.sm-fact{padding:var(--space-3) 0}',
+      '.sm-fact+.sm-fact{border-top:1px solid var(--line)}',
+      '.sm-fact dt{font-size:15px;line-height:22px;font-weight:700;color:var(--ink-muted)}',
+      '.sm-fact dd{margin:2px 0 0;font-size:17px;line-height:26px}',
+      '.sm-apply{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.sm-track{height:8px;border-radius:var(--radius-pill);background:var(--surface-400);overflow:hidden}',
+      '.sm-bar{height:100%;border-radius:var(--radius-pill);background:var(--brand)}',
+      '.sm-opts{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}',
+      '.sm-opt{min-height:var(--tap-min);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:400 17px/22px var(--font-sans);cursor:pointer}',
+      '.sm-opt[aria-pressed=true]{background:var(--brand-tint);box-shadow:inset 0 0 0 2px var(--brand);font-weight:700}',
+      '.sm-done{margin:0;font-size:17px;line-height:26px;font-weight:700;color:var(--success)}',
+      '.sm-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);width:100%;box-sizing:border-box;padding:var(--space-4);border:0;border-radius:var(--radius-md);background:var(--surface-200);color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer}',
+      '.sm-card .sm-track{align-self:stretch}',
+      '.sm-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.sm-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:var(--space-1) var(--space-1) var(--space-4);list-style:none;background:var(--surface-200);border-top:1px solid var(--line)}',
+      '.sm-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border-radius:var(--radius-md);color:var(--ink-muted);font-size:14px;line-height:18px;font-weight:700;text-decoration:none}',
+      '.sm-tab[aria-current=page]{color:var(--ink)}',
+      '.sm-tab[aria-current=page] svg{color:var(--brand)}',
+      '.sm-dotwrap{position:relative;display:inline-flex}',
+      '.sm-badge{position:absolute;top:-6px;right:-10px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:var(--radius-pill);background:var(--success);color:var(--on-brand);font-size:14px;line-height:20px;font-weight:700;text-align:center}'
+    ].join('\n');
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var h = React.createElement;
+    var P = window.Presbytery;
+
+    function Icon(props) {
+      return h('svg', { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, style: { flex: 'none' } },
+        props.d.map(function (d, i) { return h('path', { key: i, d: d }); }));
+    }
+    var I = {
+      home: ['M3 10.5 12 3l9 7.5', 'M5 9v12h14V9', 'M10 21v-6h4v6'],
+      notice: ['M4 10v4h3l6 4V6L7 10H4z', 'M17 9a4 4 0 0 1 0 6', 'M19.5 6.5a8 8 0 0 1 0 11'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+      album: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      vote: ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M8.5 12l2.5 2.5 4.5-5'],
+      files: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
+      back: ['M15 6l-6 6 6 6'],
+      map: ['M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z', 'M12 7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z'],
+      plus: ['M12 5v14', 'M5 12h14']
+    };
+    var tabs = [
+      { label: '홈', icon: 'home' },
+      { label: '공지', icon: 'notice' },
+      { label: '일정', icon: 'calendar', current: true },
+      { label: '앨범', icon: 'album' },
+      { label: '투표', icon: 'vote', count: 2 },
+      { label: '자료', icon: 'files' }
+    ];
+
+    var TONE = { '예배': 'brand', '행사': 'success', '회의': 'neutral', '투표': 'warning' };
+    var WK = ['일', '월', '화', '수', '목', '금', '토'];
+    var TODAY = '2026-12-04';
+    var EVENTS = [
+      { id: 'p1', date: '2026-11-29', time: '오후 4시', t: '잠실 남시찰회 11월 모임', place: '잠실 남시찰 소속 교회', who: '잠실 남시찰 회원', ask: '잠실 남시찰장', cat: '회의' },
+      { id: 'e1', date: '2026-12-04', time: '오후 7시', t: '12월 임원회', place: '노회관 2층 회의실', who: '임원', ask: '서기', cat: '회의' },
+      { id: 'e2', date: '2026-12-10', time: '오후 6시', t: '수련회 장소 투표 마감', place: '홈페이지 투표', who: '전체 회원', ask: '총무', cat: '투표' },
+      { id: 'e3', date: '2026-12-13', time: '오후 3시', t: '성탄 연합 찬양예배', place: '노회관 대예배실', who: '전체 회원과 가족', ask: '총무', cat: '예배', apply: { until: '12.08(화)', taken: 128, cap: 200 } },
+      { id: 'e4', date: '2026-12-19', time: '오전 11시', t: '장로 부부 송년 모임', place: '노회관 식당', who: '회원 부부', ask: '총무', cat: '행사', apply: { until: '12.15(화)', taken: 64, cap: 80 } },
+      { id: 'e5', date: '2026-12-20', time: '오후 2시', t: '잠실 남시찰회 12월 모임', place: '잠실 남시찰 소속 교회', who: '잠실 남시찰 회원', ask: '잠실 남시찰장', cat: '회의' },
+      { id: 'e6', date: '2026-12-24', time: '오후 8시', t: '성탄 전야 기도회', place: '노회관 대예배실', who: '전체 회원', ask: '서기', cat: '예배' },
+      { id: 'e7', date: '2027-01-08', time: '오전 11시', t: '신년 하례회', place: '노회관 대예배실', who: '전체 회원', ask: '총무', cat: '행사', apply: { until: '01.04(월)', taken: 41, cap: 150 } },
+      { id: 'e8', date: '2027-01-16', time: '오전 10시', t: '장로 수련회 준비위원회 2차 회의', place: '노회관 2층 회의실', who: '준비위원', ask: '부회장', cat: '회의' }
+    ];
+    function parts(iso) {
+      var d = new Date(iso + 'T00:00:00');
+      return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), wk: WK[d.getDay()] === '일' ? '주일' : WK[d.getDay()] };
+    }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function label(iso) { var p = parts(iso); return p.y + '년 ' + p.m + '월 ' + p.d + '일(' + p.wk + ')'; }
+    function short(iso) { var p = parts(iso); return pad(p.m) + '.' + pad(p.d); }
+
+    function EventRow(props) {
+      var e = props.e, p = parts(e.date), past = e.date < TODAY, today = e.date === TODAY;
+      return h('li', null,
+        h('button', { type: 'button', className: 'sm-row' + (past ? ' sm-row--past' : ''), onClick: function () { props.open(e.id); } },
+          h('span', { className: 'sm-day' + (today ? ' sm-day--today' : '') },
+            h('span', { className: 'sm-daynum' }, short(e.date)),
+            h('span', { className: 'sm-daywk' }, today ? '오늘' : p.wk)),
+          h('span', { className: 'sm-rowbody' },
+            h(P.Badge, { tone: TONE[e.cat] }, e.cat),
+            h('span', { className: 'sm-rowtitle' }, e.t),
+            h('span', { className: 'sm-meta' }, e.time + ' · ' + e.place))));
+    }
+
+    function ListView(props) {
+      var s = React.useState(false), showPast = s[0], setShowPast = s[1];
+      var rows = EVENTS.filter(function (e) { return showPast || e.date >= TODAY; });
+      var months = [];
+      rows.forEach(function (e) {
+        var p = parts(e.date), key = p.y + '년 ' + p.m + '월';
+        if (!months.length || months[months.length - 1].key !== key) months.push({ key: key, items: [] });
+        months[months.length - 1].items.push(e);
+      });
+      return h(React.Fragment, null,
+        h(P.Button, { variant: 'outline', fullWidth: true, onClick: function () { setShowPast(!showPast); } }, showPast ? '지난 일정 숨기기' : '지난 일정 보기'),
+        months.map(function (m) {
+          return h('section', { key: m.key, style: { display: 'flex', flexDirection: 'column', gap: 8 } },
+            h('h2', { className: 'sm-month' }, m.key),
+            h('div', { className: 'sm-panel' },
+              h('ul', { className: 'sm-list' }, m.items.map(function (e) { return h(EventRow, { key: e.id, e: e, open: props.open }); }))));
+        }));
+    }
+
+    function CalendarView(props) {
+      var s = React.useState(0), mi = s[0], setMi = s[1];
+      var s2 = React.useState(TODAY), day = s2[0], setDay = s2[1];
+      var months = [{ y: 2026, m: 12 }, { y: 2027, m: 1 }];
+      var cur = months[mi];
+      var first = new Date(cur.y, cur.m - 1, 1).getDay();
+      var days = new Date(cur.y, cur.m, 0).getDate();
+      var cells = [];
+      for (var i = 0; i < first; i++) cells.push(null);
+      for (var d = 1; d <= days; d++) cells.push(d);
+      while (cells.length % 7) cells.push(null);
+      var dayEvents = EVENTS.filter(function (e) { return e.date === day; });
+      return h(React.Fragment, null,
+        h('div', { className: 'sm-cal' },
+          h('div', { className: 'sm-calhead' },
+            h(P.Button, { variant: 'outline', disabled: mi === 0, onClick: function () { setMi(mi - 1); } }, '이전'),
+            h('h2', { className: 'sm-month', style: { margin: 0 } }, cur.y + '년 ' + cur.m + '월'),
+            h(P.Button, { variant: 'outline', disabled: mi === months.length - 1, onClick: function () { setMi(mi + 1); } }, '다음')),
+          h('div', { className: 'sm-grid' },
+            WK.map(function (w) { return h('div', { key: w, className: 'sm-wk' }, w); }),
+            cells.map(function (dd, idx) {
+              if (!dd) return h('div', { key: 'b' + idx, className: 'sm-cell sm-cell--blank' });
+              var iso = cur.y + '-' + pad(cur.m) + '-' + pad(dd);
+              var n = EVENTS.filter(function (e) { return e.date === iso; }).length;
+              return h('button', { key: iso, type: 'button', className: 'sm-cell' + (iso === TODAY ? ' sm-cell--today' : ''), 'aria-pressed': iso === day, 'aria-label': label(iso) + (n ? ', 일정 ' + n + '건' : ''), onClick: function () { setDay(iso); } },
+                dd, n ? h('span', { className: 'sm-dot', 'aria-hidden': true }) : h('span', { style: { height: 6 } }));
+            }))),
+        h('h2', { className: 'sm-month' }, label(day)),
+        dayEvents.length
+          ? h('div', { className: 'sm-panel' }, h('ul', { className: 'sm-list' }, dayEvents.map(function (e) { return h(EventRow, { key: e.id, e: e, open: props.open }); })))
+          : h('p', { className: 'sm-meta' }, '이날은 일정이 없습니다.'));
+    }
+
+    function ApplyView(props) {
+      var list = EVENTS.filter(function (e) { return e.apply && e.date >= TODAY; });
+      return list.map(function (e) {
+        var pct = Math.round(e.apply.taken / e.apply.cap * 100);
+        return h('button', { key: e.id, type: 'button', className: 'sm-card', onClick: function () { props.open(e.id); } },
+          props.applied[e.id] ? h(P.Badge, { tone: 'success' }, '신청함') : h(P.Badge, { tone: 'brand' }, '접수 중'),
+          h('span', { className: 'sm-rowtitle' }, e.t),
+          h('span', { className: 'sm-meta' }, label(e.date) + ' ' + e.time),
+          h('div', { className: 'sm-track', 'aria-hidden': true }, h('div', { className: 'sm-bar', style: { width: pct + '%' } })),
+          h('span', { className: 'sm-meta' }, e.apply.taken + '명 / 정원 ' + e.apply.cap + '명 · ' + e.apply.until + '까지'));
+      });
+    }
+
+    function Detail(props) {
+      var e = EVENTS.filter(function (x) { return x.id === props.id; })[0];
+      var s1 = React.useState('본인'), who = s1[0], setWho = s1[1];
+      var s2 = React.useState(false), confirming = s2[0], setConfirming = s2[1];
+      var applied = props.applied[e.id];
+      var past = e.date < TODAY;
+      var applyBlock = null;
+      if (e.apply && !past) {
+        var taken = e.apply.taken + (applied ? (applied === '부부' ? 2 : 1) : 0);
+        var pct = Math.round(taken / e.apply.cap * 100);
+        applyBlock = h('section', { className: 'sm-apply', 'aria-label': '참가 신청 안내' },
+          h('h2', { style: { margin: 0, fontSize: 20, lineHeight: '28px' } }, '참가 신청 안내'),
+          h('div', { className: 'sm-track', 'aria-hidden': true }, h('div', { className: 'sm-bar', style: { width: pct + '%' } })),
+          h('p', { className: 'sm-meta' }, taken + '명 신청 · 정원 ' + e.apply.cap + '명 · ' + e.apply.until + '까지'),
+          h('p', { style: { margin: 0, fontSize: 17, lineHeight: '26px', fontWeight: 700 } }, '신청은 ' + e.ask + '에게 전화나 문자로 해 주십시오.'),
+          h('p', { className: 'sm-meta' }, '신청 인원은 임원이 받아서 올립니다.'));
+      }
+      return h('div', { className: 'sm-body', style: { gap: 20 } },
+        h('header', { className: 'sm-arthead' },
+          h('div', { style: { display: 'flex', gap: 8 } },
+            h(P.Badge, { tone: TONE[e.cat] }, e.cat),
+            e.date === TODAY ? h(P.Badge, { tone: 'brand' }, '오늘') : null,
+            past ? h(P.Badge, { tone: 'neutral' }, '지난 일정') : null),
+          h('h1', { className: 'sm-dtitle' }, e.t)),
+        h('dl', { className: 'sm-facts' },
+          h('div', { className: 'sm-fact' }, h('dt', null, '일시'), h('dd', null, label(e.date) + ' ' + e.time)),
+          h('div', { className: 'sm-fact' }, h('dt', null, '장소'), h('dd', null, e.place)),
+          h('div', { className: 'sm-fact' }, h('dt', null, '대상'), h('dd', null, e.who)),
+          h('div', { className: 'sm-fact' }, h('dt', null, '문의'), h('dd', null, e.ask))),
+        applyBlock,
+        h(P.Button, { variant: 'secondary', fullWidth: true, icon: h(Icon, { d: I.map }) }, '지도 보기'),
+        h(P.Button, { variant: 'secondary', fullWidth: true, icon: h(Icon, { d: I.plus }) }, '내 달력에 추가'),
+        h(P.ShareButton, { title: e.t, url: 'https://seoulgd-elders.kr/schedule/' + e.id, fullWidth: true }),
+        ADMIN.on ? h(AdminBox, { t: e.t, what: '일정을', actions: ['신청 인원 고치기', '고치기'] }) : null);
+    }
+
+    function Phone() {
+      var s1 = React.useState('목록'), view = s1[0], setView = s1[1];
+      var s2 = React.useState(null), openId = s2[0], setOpenId = s2[1];
+      var s3 = React.useState({}), applied = s3[0], setAppliedMap = s3[1];
+      var ref = React.useRef(null);
+      function setApplied(id, v) { setAppliedMap(function (a) { var o = Object.assign({}, a); if (v) o[id] = v; else delete o[id]; return o; }); }
+      function open(id) { setOpenId(id); if (ref.current) ref.current.scrollTop = 0; }
+      function back() { setOpenId(null); if (ref.current) ref.current.scrollTop = 0; }
+      var content;
+      if (openId) {
+        content = h(Detail, { key: openId, id: openId, applied: applied, setApplied: setApplied });
+      } else {
+        content = h('div', { className: 'sm-body' },
+          h('div', null,
+            h(AdminTop, { action: '새 일정 쓰기' }),
+h('h1', { className: 'sm-h1' }, '일정'),
+            h('p', { className: 'sm-meta' }, '오늘은 ' + label(TODAY) + '입니다.')),
+          h('ul', { className: 'sm-chips', 'aria-label': '보기 방식' },
+            ['목록', '달력', '참가 안내'].map(function (v) {
+              return h('li', { key: v }, h('button', { type: 'button', className: 'sm-chip', 'aria-pressed': view === v, onClick: function () { setView(v); } }, v));
+            })),
+          view === '목록' ? h(ListView, { open: open })
+            : view === '달력' ? h(CalendarView, { open: open })
+            : h(ApplyView, { open: open, applied: applied }));
+      }
+      return h('div', { className: 'sm-phone' },
+        h('div', { className: 'sm-scroll', ref: ref },
+          openId
+            ? h('header', { className: 'sm-head' },
+                h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.back }), onClick: back }, '일정'),
+                h('span', { className: 'sm-name', style: { textAlign: 'center' } }, '일정 자세히'),
+                h('span', { style: { width: 88 } }))
+            : h('header', { className: 'sm-head' },
+                h('img', { className: 'sm-logo', src: LOGO, alt: '' }),
+                h('span', { className: 'sm-name' }, '서울강동노회 장로회'),
+                h(P.Button, { variant: 'outline', icon: h(Icon, { d: I.menu }) }, '메뉴')),
+          content),
+        h('nav', { 'aria-label': '주 메뉴' },
+          h('ul', { className: 'sm-tabbar' },
+            tabs.map(function (t) {
+              return h('li', { key: t.label },
+                h('a', { className: 'sm-tab', href: '#', 'aria-current': t.current ? 'page' : undefined },
+                  h('span', { className: 'sm-dotwrap' },
+                    h(Icon, { d: I[t.icon] }),
+                    t.count ? h('span', { className: 'sm-badge', 'aria-label': '진행 중인 투표 ' + t.count + '건' }, t.count) : null),
+                  t.label));
+            }))));
+    }
+
+    /* ---- 임원 화면 ---- */
+    var ADMIN = { on: true, exit: function () {} };
+    function AdminRoot(props) {
+      var s = React.useState(true);
+      ADMIN.on = s[0];
+      ADMIN.exit = function () { s[1](false); };
+      return h(props.app);
+    }
+    function AdminTop(props) {
+      return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 12 } },
+        ADMIN.on
+          ? h(P.AdminBar, { name: '한상우 장로', role: '서기', onExit: ADMIN.exit })
+          : h('p', { role: 'status', style: { margin: 0, padding: '12px 16px', borderRadius: 'var(--radius-md)', background: 'var(--surface-300)', fontSize: 16, lineHeight: '24px' } }, '임원 모드를 끝냈습니다. 지금은 회원 화면과 같습니다.'),
+        ADMIN.on && props.action ? h(P.Button, { variant: 'outline', fullWidth: true }, props.action) : null);
+    }
+    function AdminBox(props) {
+      var s = React.useState('idle'), st = s[0], setSt = s[1];
+      var box = { 'aria-label': '임원 메뉴', style: { display: 'flex', flexDirection: 'column', gap: 12, padding: 16, borderRadius: 'var(--radius-md)', background: 'var(--surface-300)' } };
+      var title = { margin: 0, fontSize: 17, lineHeight: '26px', fontWeight: 700 };
+      var row = { display: 'flex', flexWrap: 'wrap', gap: 8 };
+      if (st === 'deleted') return h('section', box, h('p', { style: title, role: 'status' }, '지웠습니다. 목록에서도 사라집니다.'));
+      if (st === 'confirm') {
+        return h('section', box,
+          h('p', { style: title }, '‘' + props.t + '’ ' + props.what + ' 지웁니다.'),
+          h('p', { style: { margin: 0, fontSize: 15, lineHeight: '22px', color: 'var(--ink-muted)' } }, '지운 것은 되돌릴 수 없습니다. 공유한 주소도 더는 열리지 않습니다.'),
+          h('div', { style: row },
+            h(P.Button, { variant: 'danger', onClick: function () { setSt('deleted'); } }, '지웁니다'),
+            h(P.Button, { variant: 'secondary', onClick: function () { setSt('idle'); } }, '그만두기')));
+      }
+      return h('section', box,
+        h('p', { style: title }, '임원 메뉴'),
+        h('div', { style: row },
+          (props.actions || ['고치기']).map(function (a) { return h(P.Button, { key: a, variant: 'outline' }, a); }),
+          h(P.Button, { variant: 'danger', onClick: function () { setSt('confirm'); } }, '지우기')));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { className: 'sm-stage' }, h(AdminRoot, { app: Phone })));
+  })();
+</script>

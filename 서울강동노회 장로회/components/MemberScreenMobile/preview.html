@@ -1,0 +1,256 @@
+<!-- @dsCard group="Pages" page height=940 width=480 subtitle="회원 · 모바일 390px · 회원 명부 → 회원 정보 (화면 안에서 스크롤)" -->
+<div id="root"></div>
+<script>
+  (function () {
+    var LOGO = '/_blob/da1e228f93d992570fa05eed228b3def';
+    var css = [
+      '.mm-stage{display:flex;justify-content:center;padding:var(--space-10) 0;background:var(--surface-300);font-family:var(--font-sans)}',
+      '.mm-phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:32px;background:var(--surface-100);color:var(--ink);box-shadow:var(--shadow-dialog)}',
+      '.mm-scroll{position:absolute;inset:0;overflow-y:auto;padding-bottom:96px;box-sizing:border-box}',
+      '.mm-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:var(--space-3);min-height:64px;padding:var(--space-2) var(--space-4);background:var(--surface-100);border-bottom:1px solid var(--line)}',
+      '.mm-logo{flex:none;width:32px;height:32px;border-radius:var(--radius-circle);object-fit:cover;background:#ffffff}',
+      '.mm-name{flex:1;min-width:0;font-size:18px;line-height:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.mm-body{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6) var(--space-4)}',
+      '.mm-h1{margin:0;font-size:24px;line-height:32px;font-weight:700}',
+      '.mm-h2{margin:0;font-size:18px;line-height:24px;font-weight:700;color:var(--ink-muted)}',
+      '.mm-meta{margin:0;font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.mm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}',
+      '.mm-chips{display:flex;gap:var(--space-2);margin:0 calc(var(--space-4) * -1);padding:2px var(--space-4);list-style:none;overflow-x:auto;scrollbar-width:none}',
+      '.mm-chips li{flex:none}',
+      '.mm-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:700 16px/20px var(--font-sans);cursor:pointer;white-space:nowrap}',
+      '.mm-chip[aria-pressed=true]{background:var(--ink);color:var(--surface-100)}',
+      '.mm-chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.mm-search{display:flex;align-items:center;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-4);border-radius:var(--radius-pill);background:var(--surface-300);box-shadow:var(--shadow-inset);color:var(--ink-muted)}',
+      '.mm-search:focus-within{outline:2px solid var(--brand);outline-offset:2px}',
+      '.mm-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:17px/24px var(--font-sans);outline:none}',
+      '.mm-search input::placeholder{color:var(--ink-muted)}',
+      '.mm-selwrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);font-size:17px;font-weight:700}',
+      '.mm-select{flex:1;min-height:var(--tap-min);padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--surface-300);color:var(--ink);font:700 16px/20px var(--font-sans)}',
+      '.mm-select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.mm-list{margin:0;padding:var(--space-1) 0;list-style:none;border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.mm-list li+li{border-top:1px solid var(--line)}',
+      '.mm-row{display:flex;align-items:center;gap:var(--space-3);width:100%;box-sizing:border-box;min-height:72px;padding:var(--space-3) var(--space-4);border:0;background:transparent;color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer;border-radius:var(--radius-md)}',
+      '.mm-row:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}',
+      '.mm-avatar{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius-circle);background:var(--surface-400);font-weight:700;font-size:17px}',
+      '.mm-avatar--lg{width:80px;height:80px;font-size:32px}',
+      '.mm-rtext{flex:1;min-width:0;display:flex;flex-direction:column}',
+      '.mm-rname{font-size:18px;line-height:26px;font-weight:700}',
+      '.mm-empty{padding:var(--space-6);border-radius:var(--radius-md);background:var(--surface-200);text-align:center;font-size:17px;line-height:26px;color:var(--ink-muted)}',
+      '.mm-cards{display:flex;flex-direction:column;gap:var(--space-2);margin:0;padding:0;list-style:none}',
+      '.mm-card{display:flex;align-items:center;gap:var(--space-3);width:100%;box-sizing:border-box;padding:var(--space-4);border:0;border-radius:var(--radius-md);background:var(--surface-200);color:var(--ink);font-family:var(--font-sans);text-align:left;cursor:pointer}',
+      '.mm-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+      '.mm-more{color:var(--brand);font-weight:700;font-size:15px;line-height:22px}',
+      '.mm-who{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);text-align:center}',
+      '.mm-dname{margin:0;font-size:24px;line-height:32px;font-weight:700}',
+      '.mm-badges{display:flex;gap:var(--space-2);justify-content:center;flex-wrap:wrap}',
+      '.mm-info{margin:0;padding:var(--space-1) var(--space-4);border-radius:var(--radius-md);background:var(--surface-200)}',
+      '.mm-fact{display:flex;flex-direction:column;gap:2px;padding:var(--space-3) 0}',
+      '.mm-fact+.mm-fact{border-top:1px solid var(--line)}',
+      '.mm-fact dt{font-size:15px;line-height:22px;font-weight:700;color:var(--ink-muted)}',
+      '.mm-fact dd{margin:0;font-size:17px;line-height:26px}',
+      '.mm-phonenum{font-size:22px;line-height:30px;font-weight:700;letter-spacing:.5px}',
+      '.mm-acts{display:flex;flex-direction:column;gap:var(--space-2)}',
+      '.mm-acts a{text-decoration:none;min-height:56px;box-sizing:border-box}',
+      '.mm-notice{margin:0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface-200);font-size:15px;line-height:22px;color:var(--ink-muted)}',
+      '.mm-tabbar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:var(--space-1) var(--space-1) var(--space-4);list-style:none;background:var(--surface-200);border-top:1px solid var(--line)}',
+      '.mm-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border-radius:var(--radius-md);color:var(--ink-muted);font-size:14px;line-height:18px;font-weight:700;text-decoration:none}',
+      '.mm-dotwrap{position:relative;display:inline-flex}',
+      '.mm-badge{position:absolute;top:-6px;right:-10px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:var(--radius-pill);background:var(--success);color:var(--on-brand);font-size:14px;line-height:20px;font-weight:700;text-align:center}'
+    ].join('\n');
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var h = React.createElement;
+    var P = window.Presbytery;
+
+    function Icon(props) {
+      var s = props.size || 24;
+      return h('svg', { width: s, height: s, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, style: { flex: 'none' } },
+        props.d.map(function (d, i) { return h('path', { key: i, d: d }); }));
+    }
+    var I = {
+      home: ['M3 10.5 12 3l9 7.5', 'M5 9v12h14V9', 'M10 21v-6h4v6'],
+      notice: ['M4 10v4h3l6 4V6L7 10H4z', 'M17 9a4 4 0 0 1 0 6', 'M19.5 6.5a8 8 0 0 1 0 11'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+      album: ['M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z', 'M21 15l-5-5L5 20'],
+      vote: ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M8.5 12l2.5 2.5 4.5-5'],
+      files: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
+      back: ['M15 6l-6 6 6 6'],
+      search: ['M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z', 'M20 20l-4-4'],
+      phone: ['M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'],
+      sms: ['M4 5h16v11H9l-5 4z', 'M8 10h8'],
+      edit: ['M4 20h4L19 9l-4-4L4 16z']
+    };
+    var tabs = [
+      { label: '홈', icon: 'home' },
+      { label: '공지', icon: 'notice' },
+      { label: '일정', icon: 'calendar' },
+      { label: '앨범', icon: 'album' },
+      { label: '투표', icon: 'vote', count: 2 },
+      { label: '자료', icon: 'files' }
+    ];
+
+    var TOTAL = 214;
+    var SICHAL = ['성남 남', '성남 북', '잠실 남', '잠실 북', '분당 남', '분당 북', '해외'];
+    var CHURCHES = [
+      { n: '은혜교회', si: '성남 남', addr: '성남시 수정구', all: 9 },
+      { n: '소망교회', si: '성남 북', addr: '성남시 중원구', all: 12 },
+      { n: '강동중앙교회', si: '잠실 남', addr: '서울 송파구', all: 14 },
+      { n: '새빛교회', si: '잠실 남', addr: '서울 송파구', all: 7 },
+      { n: '한빛교회', si: '잠실 북', addr: '서울 강동구', all: 10 },
+      { n: '사랑교회', si: '분당 남', addr: '성남시 분당구', all: 8 },
+      { n: '열린교회', si: '분당 북', addr: '성남시 분당구', all: 6 },
+      { n: '밴쿠버 한인교회', si: '해외', addr: '캐나다 밴쿠버', all: 3 }
+    ];
+    var POS_ORDER = ['회장', '부회장', '총무', '서기', '회계'];
+    var MEMBERS = [
+      { id: 'm1', n: '김철수', role: '장로', ch: '강동중앙교회', since: 2009, ph: '010-0000-1001' },
+      { id: 'm2', n: '박영호', role: '장로', ch: '은혜교회', since: 2001, ph: '010-0000-1002', pos: '회장' },
+      { id: 'm3', n: '이민재', role: '장로', ch: '소망교회', since: 2005, ph: '010-0000-1003', pos: '부회장' },
+      { id: 'm4', n: '정성훈', role: '장로', ch: '새빛교회', since: 2008, ph: '010-0000-1004', pos: '총무' },
+      { id: 'm5', n: '한상우', role: '장로', ch: '한빛교회', since: 2010, ph: '010-0000-1005', pos: '서기' },
+      { id: 'm6', n: '최동수', role: '장로', ch: '새빛교회', since: 2007, ph: '010-0000-1006', pos: '회계' },
+      { id: 'm7', n: '오진우', role: '장로', ch: '열린교회', since: 2012, ph: '010-0000-1007' },
+      { id: 'm8', n: '윤재석', role: '은퇴 장로', ch: '한빛교회', since: 1993, ph: '010-0000-1008' },
+      { id: 'm9', n: '송기현', role: '장로', ch: '사랑교회', since: 2015, ph: null },
+      { id: 'm10', n: '임대식', role: '장로', ch: '은혜교회', since: 2018, ph: '010-0000-1010' },
+      { id: 'm11', n: '조형준', role: '장로', ch: '밴쿠버 한인교회', since: 2011, ph: '+1-000-000-1011' },
+      { id: 'm12', n: '배성철', role: '장로', ch: '소망교회', since: 2016, ph: '010-0000-1012' },
+      { id: 'm13', n: '문정호', role: '장로', ch: '사랑교회', since: 2003, ph: '010-0000-1013' },
+      { id: 'm14', n: '남궁현', role: '장로', ch: '열린교회', since: 2020, ph: '010-0000-1014' }
+    ];
+    function siOf(ch) { return CHURCHES.filter(function (c) { return c.n === ch; })[0].si; }
+    MEMBERS.forEach(function (m) { m.si = siOf(m.ch); });
+    MEMBERS.sort(function (a, b) { return a.n.localeCompare(b.n, 'ko'); });
+
+    function ListView(props) {
+      var tab = props.tab, q = props.q.trim(), si = props.si;
+      var body;
+      if (tab === '명부') {
+        var list = MEMBERS.filter(function (m) { return (si === '전체' || m.si === si) && (!q || (m.n + ' ' + m.ch).indexOf(q) >= 0); });
+        body = [
+          h('label', { key: 's', className: 'mm-search' },
+            h(Icon, { d: I.search }),
+            h('span', { className: 'mm-sr' }, '회원 검색'),
+            h('input', { type: 'search', placeholder: '이름이나 교회로 찾기', value: props.q, onChange: function (e) { props.setQ(e.target.value); } })),
+          h('label', { key: 'si', className: 'mm-selwrap' }, '시찰',
+            h('select', { className: 'mm-select', value: si, onChange: function (e) { props.setSi(e.target.value); } },
+              ['전체'].concat(SICHAL).map(function (s) { return h('option', { key: s, value: s }, s === '전체' ? '전체 시찰' : s + ' 시찰'); }))),
+          h('p', { key: 'c', className: 'mm-meta', 'aria-live': 'polite' }, (q || si !== '전체' ? '찾은 회원 ' + list.length + '명' : '전체 ' + TOTAL + '명') + ' · 가나다순'),
+          list.length
+            ? h('ul', { key: 'l', className: 'mm-list' },
+                list.map(function (m) {
+                  return h('li', { key: m.id },
+                    h('button', { type: 'button', className: 'mm-row', onClick: function () { props.open(m.id); } },
+                      h('span', { className: 'mm-avatar', 'aria-hidden': true }, m.n.charAt(0)),
+                      h('span', { className: 'mm-rtext' },
+                        h('span', { className: 'mm-rname' }, m.n + ' ' + m.role + (m.me ? ' (나)' : '')),
+                        h('span', { className: 'mm-meta' }, m.ch)),
+                      m.pos ? h(P.Badge, { tone: 'brand' }, m.pos) : null));
+                }))
+            : h('p', { key: 'e', className: 'mm-empty' }, '찾는 회원이 없습니다. 시찰을 ‘전체’로 바꿔 보세요.'),
+          list.length > 0 && !q && si === '전체' ? h(P.Button, { key: 'm', variant: 'secondary', fullWidth: true }, '회원 더 보기') : null
+        ];
+      } else if (tab === '교회') {
+        body = SICHAL.map(function (s) {
+          var chs = CHURCHES.filter(function (c) { return c.si === s; });
+          return h('section', { key: s, className: 'mm-cards', 'aria-label': s + ' 시찰' },
+            h('h2', { className: 'mm-h2' }, s + ' 시찰'),
+            h('ul', { className: 'mm-cards' },
+              chs.map(function (c) {
+                return h('li', { key: c.n },
+                  h('button', { type: 'button', className: 'mm-card', onClick: function () { props.setTab('명부'); props.setSi('전체'); props.setQ(c.n); } },
+                    h('span', { className: 'mm-rtext' },
+                      h('span', { className: 'mm-rname' }, c.n),
+                      h('span', { className: 'mm-meta' }, c.addr + ' · 회원 ' + c.all + '명')),
+                    h('span', { className: 'mm-more' }, '회원 ›')));
+              })));
+        });
+      } else {
+        body = [
+          h('h2', { key: 'h', className: 'mm-h2' }, '2026년 임원'),
+          h('ul', { key: 'l', className: 'mm-cards' },
+            POS_ORDER.map(function (p) {
+              var m = MEMBERS.filter(function (x) { return x.pos === p; })[0];
+              return h('li', { key: p },
+                h('button', { type: 'button', className: 'mm-card', onClick: function () { props.open(m.id); } },
+                  h('span', { className: 'mm-avatar', 'aria-hidden': true }, m.n.charAt(0)),
+                  h('span', { className: 'mm-rtext' },
+                    h('span', { className: 'mm-rname' }, m.n + ' 장로'),
+                    h('span', { className: 'mm-meta' }, m.ch)),
+                  h(P.Badge, { tone: 'brand' }, p)));
+            })),
+          h('p', { key: 'n', className: 'mm-meta' }, '임기: 2026년 1월 ~ 12월')
+        ];
+      }
+      return h('div', { className: 'mm-body' },
+        h('div', null,
+          h('h1', { className: 'mm-h1' }, '회원'),
+          h('p', { className: 'mm-meta' }, '이름과 소속 교회만 공개합니다.')),
+        h('ul', { className: 'mm-chips', 'aria-label': '보기' },
+          [['명부', '회원 명부'], ['교회', '소속 교회'], ['임원', '임원']].map(function (t) {
+            return h('li', { key: t[0] },
+              h('button', { type: 'button', className: 'mm-chip', 'aria-pressed': tab === t[0], onClick: function () { props.setTab(t[0]); } }, t[1]));
+          })),
+        body);
+    }
+
+    function DetailView(props) {
+      var m = MEMBERS.filter(function (x) { return x.id === props.id; })[0];
+      var num = m.ph ? m.ph.replace(/[^0-9+]/g, '') : '';
+      return h('div', { className: 'mm-body' },
+        h('div', { className: 'mm-who' },
+          h('span', { className: 'mm-avatar mm-avatar--lg', 'aria-hidden': true }, m.n.charAt(0)),
+          h('h1', { className: 'mm-dname' }, m.n + ' ' + m.role),
+          h('div', { className: 'mm-badges' },
+            m.pos ? h(P.Badge, { tone: 'brand' }, m.pos) : null,
+            m.me ? h(P.Badge, { tone: 'neutral' }, '나') : null)),
+        h('dl', { className: 'mm-info' },
+          h('div', { className: 'mm-fact' }, h('dt', null, '연락'), h('dd', null, '총무를 통해 연락해 주십시오')),
+          h('div', { className: 'mm-fact' }, h('dt', null, '소속 교회'), h('dd', null, m.ch)),
+          h('div', { className: 'mm-fact' }, h('dt', null, '시찰'), h('dd', null, m.si + ' 시찰')),
+          h('div', { className: 'mm-fact' }, h('dt', null, '장립'), h('dd', null, m.since + '년'))),
+        h('p', { className: 'mm-notice' }, '전화번호와 주소는 개인정보라 공개하지 않습니다. 연락이 필요하시면 총무에게 문의해 주십시오.'));
+    }
+
+    function Phone() {
+      var s1 = React.useState('명부'), tab = s1[0], setTab = s1[1];
+      var s2 = React.useState(''), q = s2[0], setQ = s2[1];
+      var s3 = React.useState('전체'), si = s3[0], setSi = s3[1];
+      var s4 = React.useState(null), openId = s4[0], setOpenId = s4[1];
+      var ref = React.useRef(null);
+      function top() { if (ref.current) ref.current.scrollTop = 0; }
+      function open(id) { setOpenId(id); top(); }
+      function back() { setOpenId(null); top(); }
+      return h('div', { className: 'mm-phone' },
+        h('div', { className: 'mm-scroll', ref: ref },
+          openId
+            ? h('header', { className: 'mm-head' },
+                h(P.Button, { variant: 'secondary', icon: h(Icon, { d: I.back }), onClick: back }, '회원'),
+                h('span', { className: 'mm-name', style: { textAlign: 'center' } }, '회원 정보'),
+                h('span', { style: { width: 88 } }))
+            : h('header', { className: 'mm-head' },
+                h('img', { className: 'mm-logo', src: LOGO, alt: '' }),
+                h('span', { className: 'mm-name' }, '서울강동노회 장로회'),
+                h(P.Button, { variant: 'outline', icon: h(Icon, { d: I.menu }) }, '메뉴')),
+          openId
+            ? h(DetailView, { id: openId })
+            : h(ListView, { tab: tab, setTab: function (t) { setTab(t); top(); }, q: q, setQ: setQ, si: si, setSi: setSi, open: open })),
+        h('nav', { 'aria-label': '주 메뉴' },
+          h('ul', { className: 'mm-tabbar' },
+            tabs.map(function (t) {
+              return h('li', { key: t.label },
+                h('a', { className: 'mm-tab', href: '#' },
+                  h('span', { className: 'mm-dotwrap' },
+                    h(Icon, { d: I[t.icon] }),
+                    t.count ? h('span', { className: 'mm-badge', 'aria-label': '진행 중인 투표 ' + t.count + '건' }, t.count) : null),
+                  t.label));
+            }))));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      h('div', { className: 'mm-stage' }, h(Phone)));
+  })();
+</script>
